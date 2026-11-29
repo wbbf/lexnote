@@ -2404,10 +2404,13 @@
   "slot": "now",
   "type": "REELS",
   "file": "demo/d1.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "등기부 PDF를 끌어다 놓으면?\n부동산의 표시가 채워지고, 매매가액을 넣어 계산하면 세금과 보수가 정리된 비용내역서가 나옵니다.\n· 시가표준액·채권할인율은 영상에서 예시 값을 넣었습니다\n화면 속 이름과 자료는 모두 가상입니다.\n\n#렉스노트 #법무사 #법무사사무소 #등기비용 #비용내역서",
   "thumb_ms": 1500,
-  "feed": true
+  "feed": true,
+  "media_id": "18133139455868157",
+  "permalink": "https://www.instagram.com/reel/DgUzFZItqOF/",
+  "posted_at": "2026-11-29T12:11:03.736190+00:00"
  },
  {
   "date": "2026-11-30",
