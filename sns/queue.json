@@ -2400,8 +2400,8 @@
   "status": "pending"
  },
  {
-  "date": "2026-11-30",
-  "slot": "morning",
+  "date": "2026-11-29",
+  "slot": "now",
   "type": "REELS",
   "file": "demo/d1.mp4",
   "status": "pending",
@@ -2410,7 +2410,7 @@
   "feed": true
  },
  {
-  "date": "2026-12-01",
+  "date": "2026-11-30",
   "slot": "morning",
   "type": "REELS",
   "file": "demo/d2.mp4",
@@ -2420,7 +2420,7 @@
   "feed": true
  },
  {
-  "date": "2026-12-02",
+  "date": "2026-12-01",
   "slot": "morning",
   "type": "REELS",
   "file": "demo/d3.mp4",
@@ -2430,7 +2430,7 @@
   "feed": true
  },
  {
-  "date": "2026-12-03",
+  "date": "2026-12-02",
   "slot": "morning",
   "type": "REELS",
   "file": "demo/d4.mp4",
@@ -2440,7 +2440,7 @@
   "feed": true
  },
  {
-  "date": "2026-12-04",
+  "date": "2026-12-03",
   "slot": "morning",
   "type": "REELS",
   "file": "demo/d5.mp4",
