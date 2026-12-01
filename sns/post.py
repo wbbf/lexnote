@@ -71,10 +71,37 @@ def publish(item):
         if s.get("status_code") in ("ERROR", "EXPIRED"): raise SystemExit(f"처리 실패: {s}")
         time.sleep(10)
     else: raise SystemExit("처리 시간 초과")
-    m = call("POST", f"{IG}/media_publish", creation_id=cid)
-    try: info = call("GET", m["id"], fields="permalink,timestamp")
+    try:
+        mid = call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
+    except (SystemExit, Exception) as e:      # HTTP 오류뿐 아니라 응답 시간 초과 때도 실제 게시 여부 확인
+        # 인스타그램이 '행동 차단(403, code 4)'을 돌려주면서도 실제로는 게시하는 일이 있다(2026-12-01~02 확인).
+        # 실패로 두면 다음 실행이 같은 글을 또 올리므로, 컨테이너가 실제 게시됐는지 확인한다.
+        mid = published_id(cid, item)
+        if not mid: raise
+        print("게시 응답은 오류였지만 실제로 게시됨:", str(e)[:120])
+    try: info = call("GET", mid, fields="permalink,timestamp")
     except (SystemExit, Exception) as e: print("주소 조회 실패(게시는 됨):", e); info = {}   # 게시된 건은 반드시 기록되게
-    return m["id"], info.get("permalink")
+    return mid, info.get("permalink")
+
+def published_id(cid, item):
+    """게시 요청이 오류로 끝났을 때: 컨테이너 상태가 PUBLISHED면 방금 올라간 게시물 id를 찾아 돌려준다. 아니면 None."""
+    time.sleep(20)
+    try:
+        if call("GET", cid, fields="status_code").get("status_code") != "PUBLISHED": return None
+        since = time.time() - 900               # 최근 15분 안에 올라간 것만
+        if item["type"] == "STORIES":
+            rows = call("GET", f"{IG}/stories", fields="id,timestamp").get("data", [])
+        else:
+            rows = call("GET", f"{IG}/media", fields="id,timestamp,caption,media_product_type", limit="10").get("data", [])
+            want = "REELS" if item["type"] == "REELS" else "FEED"
+            head = with_site(item.get("caption") or "")[:40]
+            rows = [r for r in rows if r.get("media_product_type") == want and (r.get("caption") or "").startswith(head)]
+        for r in rows:
+            t = datetime.datetime.strptime(r["timestamp"], "%Y-%m-%dT%H:%M:%S%z").timestamp()
+            if t >= since: return r["id"]
+    except (SystemExit, Exception) as e:
+        print("게시 여부 확인 실패:", str(e)[:120])
+    return None
 
 def save(q):                                  # 임시 파일에 쓴 뒤 바꿔치기: 쓰다 죽어도 queue.json이 깨지지 않게
     tmp = QF + ".tmp"
@@ -100,8 +127,9 @@ def main():
         left = [x["date"] for x in q if x["status"] == "pending" and x.get("slot", "morning") == slot]
         print(f"{today} {slot}: 올릴 것 없음. 남은 예약 {len(left)}건 {left[:3]}"); return
     page = fb_page() if ("--fb" in args and "--dry" not in args) else None
-    for x in todo:
+    for n, x in enumerate(todo):
         if "--dry" in args: print("올릴 예정:", x["file"]); continue
+        if n: time.sleep(60)                   # 연달아 올리면 인스타그램이 스팸으로 보고 막는다: 1분 간격
         mid, link = publish(x)
         x.update(status="posted", media_id=mid, permalink=link,
                  posted_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
