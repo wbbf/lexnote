@@ -72,8 +72,14 @@ def publish(item):
         time.sleep(10)
     else: raise SystemExit("처리 시간 초과")
     m = call("POST", f"{IG}/media_publish", creation_id=cid)
-    info = call("GET", m["id"], fields="permalink,timestamp")
+    try: info = call("GET", m["id"], fields="permalink,timestamp")
+    except (SystemExit, Exception) as e: print("주소 조회 실패(게시는 됨):", e); info = {}   # 게시된 건은 반드시 기록되게
     return m["id"], info.get("permalink")
+
+def save(q):                                  # 임시 파일에 쓴 뒤 바꿔치기: 쓰다 죽어도 queue.json이 깨지지 않게
+    tmp = QF + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f: json.dump(q, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, QF)
 
 def main():
     args = sys.argv[1:]
@@ -99,11 +105,12 @@ def main():
         mid, link = publish(x)
         x.update(status="posted", media_id=mid, permalink=link,
                  posted_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+        save(q)   # 건마다 저장: 중간 오류 때 중복 게시 방지
         print("게시 완료:", x["file"], link)
         if page and x["type"] != "STORIES":
             fid = fb_publish(page, x)
-            if fid: x["fb_id"] = fid; print("페이스북 게시 완료:", fid)
-    json.dump(q, open(QF, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            if fid: x["fb_id"] = fid; print("페이스북 게시 완료:", fid); save(q)
+    save(q)
     left = sum(1 for x in q if x["status"] == "pending")
     print(f"남은 예약 {left}건")
 
