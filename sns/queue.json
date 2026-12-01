@@ -1017,8 +1017,11 @@
   "slot": "morning",
   "type": "STORIES",
   "file": "story/crim_rc4.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18121072964078933",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4042860121105187139",
+  "posted_at": "2026-12-01T23:08:32.068756+00:00"
  },
  {
   "date": "2026-12-02",
@@ -2501,10 +2504,13 @@
   "slot": "morning",
   "type": "REELS",
   "file": "demo/d4.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "쓰던 엑셀 사건부, 그대로 옮겨 오세요.\n가져오기 전에 새로 올릴 줄과 합칠 줄을 먼저 보여 줍니다(.xls·.xlsx).\n화면 속 이름과 자료는 모두 가상입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사건부 #엑셀",
   "thumb_ms": 1500,
-  "feed": true
+  "feed": true,
+  "media_id": "18119031050583373",
+  "permalink": "https://www.instagram.com/reel/DgbIGkdAMU6/",
+  "posted_at": "2026-12-01T23:10:12.975581+00:00"
  },
  {
   "date": "2026-12-03",
