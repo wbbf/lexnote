@@ -8,18 +8,27 @@ import UserNotifications
 // 화면은 휴대폰 웹앱(mobile/app)을 앱 안에 담은 것(public 폴더). 아이폰 기능은 아래 LexNativePlugin이 맡고,
 // 웹 쪽 다리는 public/native.js(원본 mobile/ios/native.js)다. 둘을 같이 고친다.
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
+
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        LexNativePlugin.clearShareFiles()                  // 지난번 공유 때 남았을 수 있는 그림 파일
+        return true
+    }
+
+    func application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
+        return ApplicationDelegateProxy.shared.application(application, open: url, options: options)
+    }
+}
+
+// iOS 27 SDK부터 필수인 장면(UIScene) 방식. 화면은 Info.plist의 UISceneStoryboardFile(Main)이 만든다.
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
     private var shield: UIView?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        return true
-    }
-
     // 앱 전환 화면(최근 앱 목록)에 사건 내용이 비치지 않게 가린다
-    func applicationWillResignActive(_ application: UIApplication) {
+    func sceneWillResignActive(_ scene: UIScene) {
         guard let win = window, shield == nil else { return }
         let v = UIVisualEffectView(effect: UIBlurEffect(style: .systemMaterial))
         v.frame = win.bounds
@@ -38,17 +47,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         shield = v
     }
 
-    func applicationDidBecomeActive(_ application: UIApplication) {
+    func sceneDidBecomeActive(_ scene: UIScene) {
         shield?.removeFromSuperview()
         shield = nil
     }
 
-    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
-        return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
-    }
-
-    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
-        return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        for ctx in URLContexts {
+            _ = ApplicationDelegateProxy.shared.application(UIApplication.shared, open: ctx.url, options: [:])
+        }
     }
 }
 
@@ -67,21 +74,31 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "http", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "bioSave", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "bioLoad", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bioClear", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "share", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "notifyPermission", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "notifySchedule", returnType: CAPPluginReturnPromise),
     ]
 
-    private static let relayHost = "lexnote.co.kr"
+    fileprivate static let relayHost = "lexnote.co.kr"
     private static let bioService = "kr.co.lexnote.bio"
     private static let notePrefix = "lex."
 
+    private let noteQueue = DispatchQueue(label: "kr.co.lexnote.notify")     // 알림 예약을 한 번에 하나씩
     private lazy var session: URLSession = {
         let c = URLSessionConfiguration.ephemeral          // 쿠키·캐시를 남기지 않는다
         c.requestCachePolicy = .reloadIgnoringLocalCacheData
         c.timeoutIntervalForRequest = 30
-        return URLSession(configuration: c)
+        return URLSession(configuration: c, delegate: RelayOnly(), delegateQueue: nil)
     }()
+
+    /// 다른 주소로 넘겨 보내는 응답(리디렉션)은 따라가지 않는다 — 중계(lexnote.co.kr) 밖으로 요청이 나가지 않게
+    private final class RelayOnly: NSObject, URLSessionTaskDelegate {
+        func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                        newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+            completionHandler(request.url?.host == LexNativePlugin.relayHost && request.url?.scheme == "https" ? request : nil)
+        }
+    }
 
     // MARK: 중계(https://lexnote.co.kr 만)
     @objc func http(_ call: CAPPluginCall) {
@@ -121,9 +138,11 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
             return
         }
         let ctx = LAContext()
+        ctx.localizedFallbackTitle = ""                    // '암호 입력' 단추 없이(잠금 번호 6자리가 따로 있음)
         var policyErr: NSError?
         guard ctx.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &policyErr) else {
-            call.reject("생체 인증을 쓸 수 없습니다", "NOBIO")
+            let denied = (policyErr as? LAError)?.code == .biometryNotAvailable
+            call.reject("생체 인증을 쓸 수 없습니다", denied ? "DENIED" : "NOBIO")
             return
         }
         ctx.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, localizedReason: call.getString("reason") ?? "렉스노트 잠금") { ok, err in
@@ -138,8 +157,8 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
                 call.reject("키체인 설정 실패", "FAIL")
                 return
             }
+            Self.deleteAllBio()                            // 예전에 켰던 열쇠는 지우고 하나만 둔다
             let q = self.bioQuery(id)
-            SecItemDelete(q as CFDictionary)
             var add = q
             add[kSecValueData as String] = Data(secret.utf8)
             add[kSecAttrAccessControl as String] = access
@@ -149,6 +168,16 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    private static func deleteAllBio() {
+        let all: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: bioService]
+        SecItemDelete(all as CFDictionary)
+    }
+
+    @objc func bioClear(_ call: CAPPluginCall) {
+        Self.deleteAllBio()
+        call.resolve()
+    }
+
     @objc func bioLoad(_ call: CAPPluginCall) {
         guard let id = call.getString("id"), !id.isEmpty else {
             call.reject("값이 없습니다", "ARG")
@@ -156,13 +185,15 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         let ctx = LAContext()
         ctx.localizedReason = call.getString("reason") ?? "렉스노트 잠금 열기"
+        ctx.localizedFallbackTitle = ""
         var q = bioQuery(id)
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         q[kSecUseAuthenticationContext as String] = ctx
+        let query = q
         DispatchQueue.global(qos: .userInitiated).async {
             var out: CFTypeRef?
-            let st = SecItemCopyMatching(q as CFDictionary, &out)
+            let st = SecItemCopyMatching(query as CFDictionary, &out)
             switch st {
             case errSecSuccess:
                 if let d = out as? Data, let s = String(data: d, encoding: .utf8) { call.resolve(["secret": s]) } else { call.reject("값이 깨졌습니다", "FAIL") }
@@ -177,19 +208,23 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     // MARK: 공유 창(비용 안내 그림·글 → 카카오톡 등)
+    private static var shareDir: URL { FileManager.default.temporaryDirectory.appendingPathComponent("share", isDirectory: true) }
+
+    static func clearShareFiles() {
+        try? FileManager.default.removeItem(at: shareDir)
+    }
+
     @objc func share(_ call: CAPPluginCall) {
         var items: [Any] = []
-        var tmp: URL?
+        Self.clearShareFiles()
         if let b64 = call.getString("data"), let data = Data(base64Encoded: b64) {
             let raw = call.getString("name") ?? "lexnote.jpg"
             let name = raw.components(separatedBy: CharacterSet(charactersIn: "/\\:")).joined(separator: "_")
-            let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
             do {
-                try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-                let url = dir.appendingPathComponent(name.isEmpty ? "lexnote.jpg" : name)
+                try FileManager.default.createDirectory(at: Self.shareDir, withIntermediateDirectories: true)
+                let url = Self.shareDir.appendingPathComponent(name.isEmpty ? "lexnote.jpg" : name)
                 try data.write(to: url, options: [.atomic, .completeFileProtection])
                 items.append(url)
-                tmp = dir
             } catch {
                 call.reject("파일을 만들지 못했습니다", "FAIL")
                 return
@@ -200,19 +235,21 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
             call.reject("보낼 것이 없습니다", "ARG")
             return
         }
+        let shareItems = items
         DispatchQueue.main.async {
-            guard let vc = self.bridge?.viewController else {
-                call.reject("화면이 없습니다", "FAIL")
+            guard let vc = self.bridge?.viewController, vc.presentedViewController == nil else {
+                Self.clearShareFiles()
+                call.reject("다른 창이 열려 있습니다", "BUSY")
                 return
             }
-            let av = UIActivityViewController(activityItems: items, applicationActivities: nil)
+            let av = UIActivityViewController(activityItems: shareItems, applicationActivities: nil)
             if let pop = av.popoverPresentationController {           // 아이패드
                 pop.sourceView = vc.view
                 pop.sourceRect = CGRect(x: vc.view.bounds.midX, y: vc.view.bounds.maxY - 80, width: 1, height: 1)
                 pop.permittedArrowDirections = []
             }
             av.completionWithItemsHandler = { _, completed, _, _ in
-                if let dir = tmp { try? FileManager.default.removeItem(at: dir) }
+                Self.clearShareFiles()
                 call.resolve(["completed": completed])
             }
             vc.present(av, animated: true)
@@ -229,7 +266,10 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func notifySchedule(_ call: CAPPluginCall) {
         let items = (call.getArray("items") ?? []).compactMap { $0 as? JSObject }
         let center = UNUserNotificationCenter.current()
-        center.getPendingNotificationRequests { pending in
+        noteQueue.async {
+          let done = DispatchSemaphore(value: 0)
+          center.getPendingNotificationRequests { pending in
+            defer { done.signal() }
             let old = pending.map { $0.identifier }.filter { $0.hasPrefix(Self.notePrefix) }
             center.removePendingNotificationRequests(withIdentifiers: old)
             let now = Date()
@@ -249,6 +289,8 @@ public class LexNativePlugin: CAPPlugin, CAPBridgedPlugin {
                 added += 1
             }
             call.resolve(["scheduled": added])
+          }
+          done.wait()
         }
     }
 }

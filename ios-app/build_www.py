@@ -53,6 +53,9 @@ def main():
     if os.path.isdir(PUBLIC):
         shutil.rmtree(PUBLIC)
     shutil.copytree(WWW, PUBLIC)
+    for root, _dirs, files in os.walk(PUBLIC):       # 윈도에서 복사하면 권한이 좁게 붙을 수 있음 → 앱 안 파일은 읽기 가능하게
+        for n in files:
+            os.chmod(os.path.join(root, n), 0o644)
     with open(os.path.join(HERE, "capacitor.config.json"), encoding="utf-8") as f:
         cfg = json.load(f)
     cfg["packageClassList"] = []              # 앱 안 플러그인(LexNative)은 LexBridgeViewController가 직접 등록

@@ -298,3 +298,5 @@ select.cell.kind{flex:none;width:auto;max-width:92px;font-size:13px;color:var(--
 .stack>.btn{flex:none}
 .btn.share-btn{height:56px;font-size:18px;border-radius:12px}
 .stack>.fi{flex:none}
+/* 2026-12-03 아이패드 13인치 세로(1032px) 등 1024~1279px: 오른쪽 칸이 좁아 사건 정보가 한 글자씩 꺾이던 것 → 위아래로 */
+@media (min-width:1024px) and (max-width:1279px){.two{grid-template-columns:1fr}.two .money{flex-direction:row}}

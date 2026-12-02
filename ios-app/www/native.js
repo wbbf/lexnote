@@ -17,9 +17,11 @@ const DEMO_CODE = 'DEMO2026';
 const S = crypto.subtle, enc = new TextEncoder();
 const AAD = enc.encode('lexnote snapshot v1');
 const call = (method, opts) => Cap.nativePromise('LexNative', method, opts || {});
-const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
 const unb64u = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); };
 const b64 = (buf) => { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
+// 아이폰(JavaScriptCore)은 함수 인자가 6만여 개를 넘으면 멈추므로 큰 자료(둘러보기 요약본)도 조각으로 나눠 바꾼다
+const b64u = (buf) => b64(buf).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const hex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
 const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -58,7 +60,8 @@ window.fetch = async (resource, options) => {
   } catch (e) {
     throw new TypeError('network: ' + ((e && e.message) || e));      // app.js는 연결 실패로 본다
   }
-  return new Response(r.body || '', { status: r.status, headers: { 'Content-Type': 'application/json' } });
+  const empty = [204, 205, 304].includes(r.status);
+  return new Response(empty ? null : (r.body || ''), { status: r.status, headers: { 'Content-Type': 'application/json' } });
 };
 
 // ---------------------------------------------------------------- 2) Face ID·Touch ID(WebAuthn PRF 자리)
@@ -66,6 +69,7 @@ function notAllowed(msg) { return new DOMException(msg || '취소했습니다', 
 function bioError(e) {
   const code = e && (e.code || e.errorCode);
   if (code === 'CANCEL') return notAllowed();
+  if (code === 'DENIED') return new Error('렉스노트에 Face ID가 허용되어 있지 않습니다. 아이폰 설정 › 렉스노트 › Face ID를 켜 주세요');
   if (code === 'NOBIO') return new Error('이 아이폰에 Face ID·Touch ID가 켜져 있지 않습니다. 아이폰 설정에서 먼저 켜 주세요');
   if (code === 'NOTFOUND') return new Error('Face ID 열쇠가 없어졌습니다(Face ID를 새로 등록했을 수 있음). 설정에서 껐다가 다시 켜 주세요');
   return new Error((e && e.message) || String(e));
@@ -150,6 +154,11 @@ async function setNotify(on) {
 // app.js가 부르는 곳(있을 때만): 요약본을 연 뒤 · 설정 화면
 window.LexNative = {
   onData(data) { lastData = data; schedule(data); },
+  onWipe() {                                   // 등록이 풀리거나 자료를 지우면: 예약한 알림·Face ID 열쇠도 지운다
+    lastData = null;
+    call('notifySchedule', { items: [] }).catch(() => {});
+    call('bioClear').catch(() => {});
+  },
   settings(b, h) {
     const on = notifyOn();
     const box = h('div', 'box', '기일·기한 알림: 기일 전날 저녁 6시와 당일 아침 8시에 "내일 기일 2건"처럼 건수만 알려 드립니다. ',

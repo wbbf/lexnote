@@ -3,20 +3,55 @@ on:
   push:
     branches: [claude/project-thread-an5d55]
     paths: ['ios-app/**', '.github/workflows/ios-build.yml']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Xcode
-        run: xcodebuild -version
+      - name: Newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
+      - name: CI-only auto demo (not shipped)
+        working-directory: ios-app/ios/App/App/public
+        run: |
+          cat > ci_auto.js <<'JS'
+          setTimeout(async () => {
+            const w = ms => new Promise(r => setTimeout(r, ms));
+            const q = s => document.querySelector(s);
+            try {
+              q('input.input').value = 'DEMO-2026'; q('input.name').value = 'CI'; q('button.btn').click();
+              await w(6000);
+              const pin = async () => { for (const d of '135790') { [...document.querySelectorAll('button.key')].find(b => b.textContent === d).click(); await w(120); } };
+              await pin(); await w(800); await pin();
+            } catch (e) { document.body.insertAdjacentHTML('afterbegin', '<h1 style="color:red">CI ' + e + '</h1>'); }
+          }, 3000);
+          JS
+          sed -i '' 's#<script src="app.js"></script>#<script src="app.js"></script><script src="ci_auto.js"></script>#' index.html
       - name: Build (simulator, unsigned)
         working-directory: ios-app/ios/App
         run: |
           set -o pipefail
-          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
-            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*AppDelegate|BUILD (SUCCEEDED|FAILED)" || true
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*(AppDelegate|Swift)|BUILD (SUCCEEDED|FAILED)" || true
           if grep -q "BUILD SUCCEEDED" build.log; then echo "::notice::BUILD SUCCEEDED"; else
             grep -E "error:" build.log | head -30 | while read -r l; do echo "::error::$l"; done; exit 1; fi
+      - name: Run in simulator and take screenshots
+        working-directory: ios-app/ios/App
+        run: |
+          UDID=$(xcrun simctl list devices available | grep -E "iPhone 1[5-9]|iPhone [2-9][0-9]" | head -1 | grep -oE "[0-9A-F-]{36}")
+          echo "device $UDID"
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/App.app
+          PID=$(xcrun simctl launch "$UDID" kr.co.lexnote.mobile | awk '{print $NF}')
+          mkdir -p ../../../ios-app-ci
+          sleep 6; xcrun simctl io "$UDID" screenshot ../../../ios-app-ci/1_start.png
+          sleep 30; xcrun simctl io "$UDID" screenshot ../../../ios-app-ci/2_after_demo.png
+          if ps -p "$PID" >/dev/null; then echo "::notice::APP RUNNING pid $PID"; else echo "::error::APP NOT RUNNING"; fi
+      - name: Save screenshots to branch
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add ios-app-ci/*.png 2>/dev/null && git commit -m "CI 시뮬레이터 화면 [skip ci]" && git push || echo "nothing"

@@ -102,6 +102,7 @@ const st = { pendingCount: 0, wide: false, reg: null, priv: null, data: null, sn
   detail: null, lastActive: Date.now(), msg: '' };
 
 async function wipe(reason) {
+  if (window.LexNative && window.LexNative.onWipe) window.LexNative.onWipe();   // 아이폰 앱: 예약한 기일 알림·Face ID 열쇠도 지움
   await kv('clear');
   Object.assign(st, { reg: null, priv: null, data: null, detail: null });
   st.msg = reason || '';
