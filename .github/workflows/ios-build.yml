@@ -18,16 +18,24 @@ jobs:
         working-directory: ios-app/ios/App/App/public
         run: |
           cat > ci_auto.js <<'JS'
-          setTimeout(async () => {
+          (async () => {
             const w = ms => new Promise(r => setTimeout(r, ms));
-            const q = s => document.querySelector(s);
+            const until = async (f, t = 30000) => { for (let i = 0; i < t / 250; i++) { const e = f(); if (e) return e; await w(250); } throw new Error('timeout ' + f); };
+            const all = s => [...document.querySelectorAll(s)];
+            const mark = t => document.body.insertAdjacentHTML('afterbegin', '<div style="position:fixed;bottom:0;left:0;z-index:9999;background:#ff0;font:12px sans-serif">CI ' + t + '</div>');
             try {
-              q('input.input').value = 'DEMO-2026'; q('input.name').value = 'CI'; q('button.btn').click();
-              await w(6000);
-              const pin = async () => { for (const d of '135790') { [...document.querySelectorAll('button.key')].find(b => b.textContent === d).click(); await w(120); } };
-              await pin(); await w(800); await pin();
-            } catch (e) { document.body.insertAdjacentHTML('afterbegin', '<h1 style="color:red">CI ' + e + '</h1>'); }
-          }, 3000);
+              const code = await until(() => document.querySelector('input.input'));
+              code.value = 'DEMO-2026'; code.dispatchEvent(new Event('input', { bubbles: true }));
+              const nm = document.querySelector('input.name'); if (nm) nm.value = 'CI';
+              await w(300); document.querySelector('button.btn').click();
+              const pin = async () => { for (const d of '135790') { const k = await until(() => all('button.key').find(b => b.textContent.trim() === d)); k.click(); await w(150); } };
+              await until(() => all('button.key').length >= 10, 40000);
+              await w(500); await pin(); await w(1200);
+              await until(() => all('button.key').length >= 10, 10000); await pin();
+              await until(() => document.querySelector('.card'), 30000);
+              mark('demo ok ' + all('.card').length);
+            } catch (e) { mark('ERR ' + e); }
+          })();
           JS
           sed -i '' 's#<script src="app.js"></script>#<script src="app.js"></script><script src="ci_auto.js"></script>#' index.html
       - name: Build (simulator, unsigned)
@@ -48,7 +56,7 @@ jobs:
           PID=$(xcrun simctl launch "$UDID" kr.co.lexnote.mobile | awk '{print $NF}')
           mkdir -p ../../../ios-app-ci
           sleep 6; xcrun simctl io "$UDID" screenshot ../../../ios-app-ci/1_start.png
-          sleep 30; xcrun simctl io "$UDID" screenshot ../../../ios-app-ci/2_after_demo.png
+          sleep 40; xcrun simctl io "$UDID" screenshot ../../../ios-app-ci/2_after_demo.png
           if ps -p "$PID" >/dev/null; then echo "::notice::APP RUNNING pid $PID"; else echo "::error::APP NOT RUNNING"; fi
       - name: Save screenshots to branch
         if: always()
