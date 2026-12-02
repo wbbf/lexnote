@@ -1074,25 +1074,34 @@
   "slot": "morning",
   "type": "REELS",
   "file": "life/r8.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "판결을 받으면 시효는 10년.\n판결로 확정된 채권은 단기시효 대상이었더라도 소멸시효가 10년이 되고, 재판상 화해·조정 등 판결과 같은 효력이 있는 것으로 확정된 채권도 같습니다. 다만 판결 확정 당시 변제기가 오지 않은 채권에는 적용되지 않습니다(민법 제165조).\n일반 안내이며 개별 사안은 전문가와 상담하세요.\n\n#렉스노트 #법률상식 #생활법률 #법무사",
-  "thumb_ms": 16666
+  "thumb_ms": 16666,
+  "media_id": "17870222976678708",
+  "permalink": "https://www.instagram.com/reel/DgdsNVcy8ln/",
+  "posted_at": "2026-12-02T23:04:02.260588+00:00"
  },
  {
   "date": "2026-12-03",
   "slot": "morning",
   "type": "IMAGE",
   "file": "life/l8.jpg",
-  "status": "pending",
-  "caption": "판결을 받으면 시효는 10년.\n판결로 확정된 채권은 단기시효 대상이었더라도 소멸시효가 10년이 되고, 재판상 화해·조정 등 판결과 같은 효력이 있는 것으로 확정된 채권도 같습니다. 다만 판결 확정 당시 변제기가 오지 않은 채권에는 적용되지 않습니다(민법 제165조).\n일반 안내이며 개별 사안은 전문가와 상담하세요.\n\n#렉스노트 #법률상식 #생활법률 #법무사"
+  "status": "posted",
+  "caption": "판결을 받으면 시효는 10년.\n판결로 확정된 채권은 단기시효 대상이었더라도 소멸시효가 10년이 되고, 재판상 화해·조정 등 판결과 같은 효력이 있는 것으로 확정된 채권도 같습니다. 다만 판결 확정 당시 변제기가 오지 않은 채권에는 적용되지 않습니다(민법 제165조).\n일반 안내이며 개별 사안은 전문가와 상담하세요.\n\n#렉스노트 #법률상식 #생활법률 #법무사",
+  "media_id": "18351409453248199",
+  "permalink": "https://www.instagram.com/p/DgdsYF2kSDu/",
+  "posted_at": "2026-12-02T23:05:08+00:00"
  },
  {
   "date": "2026-12-03",
   "slot": "morning",
   "type": "STORIES",
   "file": "story/life_r8.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "17889421638504969",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4043583644929387566",
+  "posted_at": "2026-12-02T23:06:03.921365+00:00"
  },
  {
   "date": "2026-12-03",
@@ -2529,9 +2538,12 @@
   "slot": "morning",
   "type": "REELS",
   "file": "demo/d5.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "원인증서만 쓰면, 서류가 한 번에.\n매매계약서 칸에 적은 내용이 위임장·거래계약 신고서·취득세 신고서에 이어서 들어갑니다.\n· 만들 서류를 골라 한글 파일(.hwpx)로 저장\n· 제출 전에는 원본과 대조하세요\n화면 속 이름과 자료는 모두 가상입니다.\n\n#렉스노트 #법무사 #법무사사무소 #소유권이전 #등기서류",
   "thumb_ms": 1500,
-  "feed": true
+  "feed": true,
+  "media_id": "18148681780595785",
+  "permalink": "https://www.instagram.com/reel/DgdsnXSuvLc/",
+  "posted_at": "2026-12-02T23:07:58.861020+00:00"
  }
 ]
