@@ -1,0 +1,13 @@
+{
+  "name": "lexnote-ios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "렉스노트 아이폰·아이패드 앱 (휴대폰 웹앱 mobile/app 을 앱 안에 담음)",
+  "dependencies": {
+    "@capacitor/core": "8.3.7",
+    "@capacitor/ios": "8.3.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.7"
+  }
+}

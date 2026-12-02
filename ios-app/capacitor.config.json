@@ -1,0 +1,15 @@
+{
+  "appId": "kr.co.lexnote.mobile",
+  "appName": "렉스노트",
+  "webDir": "www",
+  "backgroundColor": "#f4f6fa",
+  "ios": {
+    "contentInset": "never",
+    "preferredContentMode": "mobile",
+    "allowsLinkPreview": false,
+    "backgroundColor": "#f4f6fa"
+  },
+  "plugins": {
+    "CapacitorHttp": { "enabled": false }
+  }
+}

@@ -1,0 +1,6 @@
+node_modules/
+ios/App/build/
+ios/App/output/
+ios/DerivedData/
+xcuserdata/
+.DS_Store
