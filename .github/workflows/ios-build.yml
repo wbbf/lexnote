@@ -1,0 +1,22 @@
+name: ios-build-check
+on:
+  push:
+    branches: [claude/project-thread-an5d55]
+    paths: ['ios-app/**', '.github/workflows/ios-build.yml']
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: xcodebuild -version
+      - name: Build (simulator, unsigned)
+        working-directory: ios-app/ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|warning: .*AppDelegate|BUILD (SUCCEEDED|FAILED)" || true
+          if grep -q "BUILD SUCCEEDED" build.log; then echo "::notice::BUILD SUCCEEDED"; else
+            grep -E "error:" build.log | head -30 | while read -r l; do echo "::error::$l"; done; exit 1; fi
