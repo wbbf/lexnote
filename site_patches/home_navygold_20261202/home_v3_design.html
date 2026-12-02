@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>렉스노트 · 법무사 사무소 사건관리 프로그램</title>
+<meta name="description" content="상담·수임부터 비용산출, 등기 서류, 접수, 기일, 정산까지. 사건 하나로 이어지는 법무사 사무소 사건관리 프로그램 렉스노트.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="렉스노트"><meta property="og:title" content="렉스노트 · 사건 하나로 이어지는 사무소의 모든 일">
+<meta property="og:description" content="상담·수임부터 비용산출, 등기 서류, 접수, 기일, 정산까지. 법무사 사무소 사건관리 프로그램.">
+<link rel="canonical" href="https://lexnote.co.kr/"><meta property="og:url" content="https://lexnote.co.kr/"><meta property="og:image" content="https://lexnote.co.kr/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1d33">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-kr@5.3.1/700.css">
+<!-- home-navygold-20261202 -->
+<style>
+/* Hallmark · redesign: full · theme: brand (남색과 금빛, 대표님 3안) · genre: editorial · hero: Stage · signature: 사건목록 실제 화면 · copy: verbatim
+   critique: 남색 첫 화면과 요금·영상 띠 세 곳에만 남색을 쓰고 나머지는 상아색 종이로 쉬게 했다. 금빛은 단추와 표시에만.
+   waive 58: 문구는 운영 홈페이지 그대로(대표님 지시), 한 화면 80단어를 넘는 칸이 있다.
+   waive 67: LEXNOTEKR는 바로빌에 그대로 넣는 가입코드, PDF는 파일 형식 이름이라 대문자 유지.
+   ui-ux-pro-max: Trust & Authority, Accessible & Ethical, 남색 권위+금빛 신뢰, 명조 제목+고딕 본문.
+   emil-design-eng: 누름 160ms ease-out scale(.97), 탭 바뀜 200ms 투명도만, 그 밖에는 움직이지 않음. */
+:root{
+  --deep:#0f1d33;--navy:#1a3152;--navy-2:#24446d;
+  --gold:#c9a96e;--gold-ink:#7a5a1e;--gold-soft:#efe5d1;
+  --ivory:#f8f6f1;--paper:#fffdf9;--gold-hover:#d6b97f;--veil-1:rgba(255,255,255,.04);--veil-2:rgba(255,255,255,.06);--veil-3:rgba(255,255,255,.08);--shadow-1:rgba(0,0,0,.38);--shadow-2:rgba(15,29,51,.26);--ink:#1b1a17;--sub:#57534b;--line:#e2dccf;
+  --on-deep:#fbf8f1;--on-deep-2:#c3cedd;--on-deep-3:#9fb0c6;--line-deep:rgba(255,255,255,.16);
+  --serif:'Noto Serif KR','Pretendard Variable',Pretendard,'Malgun Gothic',serif;
+  --sans:'Pretendard Variable',Pretendard,'Malgun Gothic',system-ui,sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --r-1:8px;--r-2:14px;
+  --container:1200px;--gutter:32px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:24px}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--navy-2);text-underline-offset:3px}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+p{margin:0}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--serif);font-weight:700;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(36px,4.2vw,58px);line-height:1.28}
+h2{font-size:clamp(30px,3.4vw,44px);line-height:1.32}
+h3{font-size:22px;line-height:1.45}
+.container{max-width:var(--container);margin:0 auto;padding-inline:var(--gutter)}
+.lead{font-size:19px;line-height:1.7}
+.small{font-size:14px;line-height:1.65}
+:focus-visible{outline:3px solid var(--navy-2);outline-offset:3px;border-radius:4px;transition:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--paper);color:var(--ink);padding:8px 16px;border-radius:var(--r-1);z-index:50}
+.skip:focus{top:12px}
+
+/* 단추: 하나의 주 단추 모양(금빛) */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:var(--r-1);font-size:16px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 160ms var(--ease-out);white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--gold);color:var(--deep)}
+.btn.main:hover{background:var(--gold-hover)}
+.btn.line{border-color:var(--line-deep);color:var(--on-deep)}
+.btn.line:hover{background:var(--veil-3)}
+.btn.ink{border-color:var(--line);color:var(--ink);background:var(--paper)}
+.btn.ink:hover{background:var(--gold-soft)}
+
+/* 머리 */
+.top{background:radial-gradient(1100px 620px at 82% 18%,var(--navy-2) 0%,var(--navy) 48%,var(--deep) 100%);color:var(--on-deep)}
+header .container{display:flex;align-items:center;gap:8px;min-height:76px}
+.brand{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--on-deep);text-decoration:none;margin-right:auto}
+nav{display:flex}
+nav a{color:var(--on-deep-2);text-decoration:none;font-size:15px;padding:8px 12px;border-radius:6px}
+nav a:hover{color:var(--on-deep)}
+.top :focus-visible,.hw :focus-visible,.price :focus-visible,footer :focus-visible{outline-color:var(--gold)}
+header .btn{min-height:42px;padding:0 16px;font-size:15px}
+#navLogin{color:var(--on-deep);border:0}
+
+/* 첫 화면: 글 5칸 + 실제 화면 7칸, 오른쪽 끝으로 넘침 */
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:56px;align-items:center;padding:56px 0 0}
+.hero .lead{color:var(--on-deep-2);margin-top:24px;max-width:30em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.hero .meta{margin-top:16px;color:var(--on-deep-3)}
+.hero .meta span{display:block}
+.hero .shot{margin-right:calc(-1 * max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter)));align-self:end}
+.hero .shot img{width:100%;max-width:none;border-radius:var(--r-2) 0 0 0;box-shadow:0 40px 90px var(--shadow-1)}
+.hero .text{padding-bottom:72px}
+
+/* 세 가지 사실 */
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts li{padding:32px 32px 32px 0}
+.facts li+li{padding-left:32px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--serif);font-size:18px;margin-bottom:4px}
+.facts span{font-size:15px;color:var(--sub)}
+
+section{scroll-margin-top:16px}
+.s{padding:128px 0}
+.s.tight{padding:104px 0}
+.head p{color:var(--sub);margin-top:16px;max-width:40em}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:start}
+
+/* 기능: 실제 화면 고르기 + 나머지 줄 */
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin-top:48px;border-bottom:1px solid var(--line)}
+.tabs button{flex:none;font:inherit;font-size:16px;font-weight:700;color:var(--sub);background:none;border:0;padding:16px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:color 160ms var(--ease-out)}
+.panel{animation:fadein 200ms var(--ease-out)}
+@keyframes fadein{from{opacity:0}}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tabs button:hover{color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:center;padding-top:40px}
+.panel[hidden]{display:none}
+.panel .when{font-size:15px;font-weight:700;color:var(--gold-ink)}
+.panel h3{font-size:30px;margin:8px 0 16px}
+.panel p{color:var(--sub)}
+.panel figure{margin:0;background:var(--paper);border-radius:var(--r-2);padding:8px;box-shadow:0 24px 60px -24px var(--shadow-2)}
+.panel figure img{border-radius:6px;width:100%}
+.panel figcaption{font-size:14px;color:var(--sub);padding:8px 4px 2px}
+.rows{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:64px}
+.rows li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.rows h3{font-family:var(--sans);font-size:18px;letter-spacing:0}
+.rows .when{display:block;font-size:15px;font-weight:700;color:var(--gold-ink);margin-bottom:2px}
+.rows p{font-size:16px;color:var(--sub)}
+
+/* 법령 */
+.law{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.law dl{margin:0}
+.law dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.law dl div:last-child{border-bottom:1px solid var(--line)}
+.law dt{font-weight:700}
+.law dd{margin:0;color:var(--sub)}
+.law dd .small{margin-top:8px}
+.note{margin-top:28px;background:var(--ivory);border:1px solid var(--line);border-radius:var(--r-1);padding:16px 24px;font-size:15px;color:var(--sub)}
+
+/* 사용법 영상 A안(강의실형, 피그마 366:2) — howto_20261202 패치가 이 칸을 채움 */
+.hw{background:linear-gradient(180deg,var(--deep) 0%,var(--navy) 100%);color:var(--on-deep);padding:112px 0}
+.hw h2{color:var(--on-deep)}
+.hw .lead{color:var(--on-deep-2);margin:12px 0 40px}
+.hw .stage{background:var(--navy);display:grid;grid-template-columns:minmax(0,1fr) 340px;border-radius:var(--r-2);overflow:hidden;box-shadow:0 30px 60px var(--shadow-1)}
+.hw .player{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--navy),var(--navy-2))}
+.hw .cov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 64px}
+.hw .cov small{font-size:18px;color:var(--gold);font-weight:700}
+.hw .cov b{font-family:var(--serif);font-size:clamp(28px,3.6vw,52px);margin-top:8px;line-height:1.3}
+.hw .play{position:absolute;right:56px;bottom:48px;width:88px;height:88px;border-radius:50%;background:var(--paper);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px var(--shadow-1);transition:transform 160ms var(--ease-out)}
+.hw .play:active{transform:scale(.95)}
+.hw .play[aria-disabled="true"]{cursor:default}
+.hw .play[aria-disabled="true"]:active{transform:none}
+.hw .play i{width:0;height:0;border-left:28px solid var(--navy);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.hw .side{background:var(--paper);color:var(--ink);padding:24px}
+.hw .side .s1{font-size:14px;color:var(--sub)}
+.hw .side .s2{font-size:20px;font-weight:800;margin:2px 0 16px}
+.hw .side ol{list-style:none;margin:0;padding:0}
+.hw .side li{display:flex;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.hw .side li span{color:var(--navy-2);font-weight:700;min-width:44px;font-variant-numeric:tabular-nums}
+.hw .side li.on{color:var(--navy);font-weight:700;box-shadow:inset 4px 0 0 var(--gold);margin-left:-24px;padding-left:24px}
+.hw .eps{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.hw .ep{background:var(--veil-2);border:1px solid var(--line-deep);border-radius:10px;padding:16px 16px 16px}
+.hw .ep.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hw .ep .n{font-size:13px;color:var(--gold);font-weight:800}.hw .ep.on .n{color:var(--gold-ink)}
+.hw .ep .tt{font-size:16px;font-weight:700;margin:4px 0 8px;line-height:1.4}
+.hw .ep .d{font-size:13px;color:var(--on-deep-3)}.hw .ep.on .d{color:var(--sub)}
+.hw .foot{margin-top:24px;font-size:14px;color:var(--on-deep-3)}
+
+/* 실제 화면 영상 */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.vid{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-2);overflow:hidden;min-width:0}
+.vid video,.vid img.poster{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--gold-soft)}
+.vid .cap{padding:16px 16px 16px}
+.vid .cap b{display:block;font-size:17px}
+.vid .cap span{font-size:14px;color:var(--sub)}
+.reelhead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:80px}
+.reelhead h3{font-size:26px}
+.reelnote{color:var(--sub);max-width:34em}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:16px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;overscroll-behavior-x:contain}
+.rail .vid{scroll-snap-align:start}
+.rail .vid video,.rail .vid img.poster{aspect-ratio:9/16;background:var(--deep)}
+.rail .cap{padding:8px 12px 12px}
+.rail .cap b{font-size:14px}.rail .cap span{font-size:13px;line-height:1.5;display:block}
+
+/* 요금 */
+.price{background:var(--deep);color:var(--on-deep)}
+.price h2{color:var(--on-deep)}
+.price .head p{color:var(--on-deep-2)}
+.plans{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{border:1px solid var(--line-deep);border-radius:var(--r-2);padding:32px 32px;background:var(--veil-1)}
+.plan.pick{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.plan h3{font-size:28px}
+.plan .who{font-size:15px;color:var(--on-deep-2);margin-top:4px;min-height:3.3em}
+.plan.pick .who{color:var(--sub)}
+.plan .won{font-family:var(--serif);font-size:46px;font-weight:700;margin-top:20px;line-height:1.1;font-variant-numeric:tabular-nums}
+.plan .won small{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--on-deep-3);margin-left:4px}
+.plan.pick .won small{color:var(--sub)}
+.plan dl{margin:24px 0 0;border-top:1px solid var(--line-deep)}
+.plan.pick dl{border-color:var(--line)}
+.plan dl div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line-deep);font-size:16px}
+.plan.pick dl div{border-color:var(--line)}
+.plan dt{color:var(--on-deep-2)}.plan.pick dt{color:var(--sub)}
+.plan dd{margin:0;font-weight:700}
+.price .after{margin-top:20px;color:var(--on-deep-2)}
+.price .after a,.promo a{color:var(--gold)}
+.promo{margin-top:28px;border:1px solid var(--gold);border-radius:var(--r-2);padding:24px 32px}
+.promo .big{font-size:18px}
+.promo .big b{color:var(--gold)}
+.promo .big s{color:var(--on-deep-3)}
+.promo .more{margin-top:12px}
+.promo details{margin-top:16px}
+.promo summary{cursor:pointer;color:var(--on-deep);font-weight:700;font-size:15px;padding:8px 0}
+.promo details p{color:var(--on-deep-2);margin-top:8px}
+.price .acts{margin-top:44px;display:flex;justify-content:center}
+
+/* 설명서·앱 */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-2);padding:36px}
+.box h2{font-size:30px}
+.box > p{color:var(--sub);margin-top:12px}
+.box ul{list-style:none;margin:24px 0 0;padding:0}
+.box li{border-top:1px solid var(--line)}
+.box li a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;color:var(--ink);text-decoration:none;font-weight:700}
+.box li a span{font-weight:500;color:var(--sub);font-size:15px;text-align:right}
+.box li a:hover{color:var(--navy-2)}
+
+/* 약속 */
+.promise{border-top:1px solid var(--line)}
+.promise p{font-size:18px;color:var(--sub)}
+.promise .ref{display:inline-block;margin-top:16px;font-weight:700;color:var(--gold-ink)}
+
+/* 자주 묻는 질문 */
+.s.faq{padding-top:0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:18px;font-weight:700}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;color:var(--gold-ink);font-size:22px;line-height:1;transition:transform 200ms var(--ease-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--sub);padding:0 0 24px;font-size:16px}
+.contact{margin-top:24px;color:var(--sub)}
+.contact .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* 바닥 */
+footer{background:var(--deep);color:var(--on-deep-3);padding:64px 0 72px;font-size:14px}
+footer .brand{display:block;font-size:30px;margin-bottom:24px}
+footer .ln{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:24px}
+footer .ln a{color:var(--on-deep);text-decoration:none;font-weight:600}
+footer .ln a:hover{text-decoration:underline}
+footer .biz{display:flex;flex-wrap:wrap;gap:2px 16px}
+footer .copy{margin-top:16px}
+
+@media (max-width:960px){
+  header .container{flex-wrap:wrap}
+  nav{order:3;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--gutter));padding:0 var(--gutter) 8px}
+  nav a{flex:none;padding:8px 12px 8px 0}
+  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:32px}
+  .hero .text{padding-bottom:0}
+  .hero .shot{margin-right:calc(-1 * var(--gutter));max-height:340px;overflow:hidden}
+  .hero .shot img{object-fit:cover;object-position:left top}
+  .facts ul{grid-template-columns:minmax(0,1fr)}
+  .facts li,.facts li+li{padding:20px 0;border-left:0;border-top:1px solid var(--line)}
+  .facts li:first-child{border-top:0}
+  .s{padding:88px 0}.s.tight{padding:72px 0}
+  .split,.panel{grid-template-columns:minmax(0,1fr);gap:32px}
+  .rows{grid-template-columns:minmax(0,1fr)}
+  .rows li,.law dl div{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hw{padding:80px 0}.hw .stage{grid-template-columns:minmax(0,1fr)}
+  .hw .eps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hw .cov{padding:0 28px}.hw .play{right:24px;bottom:20px;width:64px;height:64px}
+  .vids,.plans,.two{grid-template-columns:minmax(0,1fr)}
+  .reelhead{display:block}
+}
+@media (max-width:560px){
+  :root{--gutter:16px}
+  header .btn.main{display:none}
+  .box{padding:24px}
+  .promo{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style></head>
+<body id="top">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="top">
+<header><div class="container">
+ <a class="brand" href="/" translate="no">렉스노트</a>
+ <nav aria-label="주 메뉴"><a href="#features">기능</a><a href="/pricing">요금제</a><a href="/download">내려받기</a><a href="/remote">원격지원</a><a href="/notice">공지사항</a></nav>
+ <a class="btn line" id="navLogin" href="/login">로그인</a><a class="btn main" href="/trial">30일 무료 체험</a>
+</div></header>
+
+<div class="container"><div class="hero">
+ <div class="text">
+  <h1>상담에서 정산까지,<br>사건 하나를<br>한 화면에서.</h1>
+  <p class="lead">등기·송무·회생파산·임원 임기. 비용산출, 서류 작성, 접수, 사건부, 영수증과 세금계산서까지 한 번 적은 내용으로 이어 갑니다.</p>
+  <div class="acts"><a class="btn main" href="/trial">30일 무료로 써 보기</a><a class="btn line" href="#demo">시연 영상</a></div>
+  <p class="meta small"><span>카드 등록 없이 30일 무료입니다. 체험이 끝나도 자동으로 결제되지 않습니다. 계속 쓰시려면 요금제를 골라 직접 구독 신청합니다.</span><span>법무사 사무소 사건관리 프로그램, Windows</span></p>
+ </div>
+ <div class="shot"><img src="/img/caselist.webp" width="1378" height="876" alt="렉스노트 사건목록 화면(가상 자료)" fetchpriority="high"></div>
+</div></div>
+</div>
+
+<main id="main">
+<div class="facts"><div class="container"><ul>
+ <li><b>현직 법무사 사무소에서 매일 씁니다</b><span>만든 사람이 날마다 쓰는 프로그램입니다.</span></li>
+ <li><b>사건 자료는 사무소 PC에</b><span>PC끼리 함께 쓰기를 켜도 PC에서 잠가 보내므로 렉스노트는 내용을 볼 수 없습니다.</span></li>
+ <li><b>법령이 바뀌면 계산도 바뀝니다</b><span>개정을 매주 확인해 업데이트로 보냅니다.</span></li>
+</ul></div></div>
+
+<section class="s" id="features"><div class="container">
+ <div class="head"><h2>사무소에서 하는 일,<br>렉스노트에서는</h2></div>
+ <div class="tabs" role="tablist" aria-label="기능 화면">
+  <button role="tab" id="t-fee" aria-controls="p-fee" aria-selected="true">비용산출</button>
+  <button role="tab" id="t-reg" aria-controls="p-reg" aria-selected="false" tabindex="-1">등기 서류</button>
+  <button role="tab" id="t-book" aria-controls="p-book" aria-selected="false" tabindex="-1">사건부·영수증</button>
+  <button role="tab" id="t-list" aria-controls="p-list" aria-selected="false" tabindex="-1">사건목록·거래처</button>
+ </div>
+ <div class="panel" role="tabpanel" tabindex="0" id="p-fee" aria-labelledby="t-fee">
+  <div><p class="when">주소와 거래가액을 넣으면</p><h3>비용산출</h3><p>취득세·등록면허세·국민주택채권·법무사 보수를 한 번에 계산하고 견적서·영수증을 인쇄합니다.</p></div>
+  <figure><img src="/img/fee.webp" width="1378" height="876" alt="비용산출 화면(가상 자료)" loading="lazy"><figcaption>비용산출 화면, 가상 자료</figcaption></figure>
+ </div>
+ <div class="panel" role="tabpanel" tabindex="0" id="p-reg" aria-labelledby="t-reg" hidden>
+  <div><p class="when">안건을 고르면</p><h3>등기 서류</h3><p>신청서·의사록·위임장을 서식 원본에 채워 한글 파일로 만듭니다. 지시문을 AI 브라우저에 붙여 넣으면 E-Form 칸을 차례로 입력합니다.</p></div>
+  <figure><img src="/img/reg.webp" width="1378" height="876" alt="등기자동화 화면(가상 자료)" loading="lazy"><figcaption>등기자동화 화면, 가상 자료</figcaption></figure>
+ </div>
+ <div class="panel" role="tabpanel" tabindex="0" id="p-book" aria-labelledby="t-book" hidden>
+  <div><p class="when">진행을 ‘접수’로 바꾸면</p><h3>사건부·영수증</h3><p>사건부에 올라가고, 보관용 영수증은 한 달에 한 번 사건부 번호 순으로 모아 인쇄합니다(법무사규칙 제34조·제35조).</p></div>
+  <figure><img src="/img/casebook.webp" width="1378" height="876" alt="사건부 화면(가상 자료)" loading="lazy"><figcaption>사건부 화면, 가상 자료</figcaption></figure>
+ </div>
+ <div class="panel" role="tabpanel" tabindex="0" id="p-list" aria-labelledby="t-list" hidden>
+  <div><p class="when">위임인을 한 번 적으면</p><h3>사건목록·거래처</h3><p>사건목록에 오르고 거래처에도 등록됩니다. 다음 사건에서 불러 씁니다.</p></div>
+  <figure><img src="/img/caselist.webp" width="1378" height="876" alt="사건목록 화면(가상 자료)" loading="lazy"><figcaption>사건목록 화면, 가상 자료</figcaption></figure>
+ </div>
+ <ul class="rows">
+  <li><h3>세금계산서</h3><div><span class="when">바로빌을 연결해 두면</span><p>사건부에서 골라 발급합니다. 사업자는 전자세금계산서, 개인은 현금영수증으로 나뉩니다. 렉스노트 고객 요금 전자세금계산서 1건 100원·현금영수증 1건 10원(부가세 별도). 바로빌에 가입할 때 연계사 가입코드 <b translate="no">LEXNOTEKR</b>을 넣으면 적용됩니다(2026년 11월 확인, 바로빌 요금 정책에 따라 바뀔 수 있음). 발급 요금은 구독료와 별도로 바로빌에 미리 충전해 냅니다.</p></div></li>
+  <li><h3>송무·기일</h3><div><span class="when">기일통지서를 넣으면</span><p>사건을 찾아 기일을 등록하고 7일 전·전날·당일 알려 줍니다.</p></div></li>
+  <li><h3>임원 임기</h3><div><span class="when">법인을 등록해 두면</span><p>만료가 가까운 순으로 보여 주고 안내 메일·안내문을 한꺼번에 준비합니다.</p></div></li>
+  <li><h3>회생·파산</h3><div><span class="when">재산과 소득을 넣으면</span><p>청산가치·변제계획을 계산하고 신청서 작성을 돕습니다.</p></div></li>
+  <li><h3>PC끼리 함께 쓰기</h3><div><span class="when">NAS가 없어도</span><p>연결 코드를 한 번 넣으면 사무소 PC끼리 사무소 정보·사건목록·사건부·거래처·임기관리를 맞춥니다. 자료는 PC에서 잠가 보내므로 렉스노트도 내용을 볼 수 없습니다.</p></div></li>
+  <li><h3>법령 AI</h3><div><span class="when">물으면</span><p>법제처 현행 법령과 대법원 판례 원문을 찾아 근거와 함께 답하고, 원문과 맞지 않는 줄은 뺍니다. 답은 업무 참고용입니다.</p></div></li>
+ </ul>
+</div></section>
+
+<section class="s law" id="law"><div class="container split">
+ <div class="head"><h2>법령과 서식이 바뀌어도 그대로 쓰시면 됩니다</h2><p>취득세율이 바뀌고, 송달료가 오르고, 등기 서식이 고쳐질 때마다 계산표와 서식 파일을 따로 찾아 고칠 필요가 없습니다. 렉스노트가 계산에 쓰는 법령을 지켜보다가 바뀌면 고쳐서 업데이트로 보내 드립니다.</p></div>
+ <div>
+  <dl>
+   <div><dt>지켜보는 법령</dt><dd>지방세법·같은 법 시행령(취득세·등록면허세·지방교육세), 지방세특례제한법(생애최초 감면), 농어촌특별세법, 인지세법, 주택도시기금법 시행령(국민주택채권), 민사소송 등 인지법, 등기사항증명서 등 수수료규칙, 송달료규칙, 법무사법과 계산·서류에 쓰는 대법원 예규<p class="small">법제처 국가법령정보에서 매주 개정과 시행 예정을 확인합니다.</p></dd></div>
+   <div><dt>법무사 보수</dt><dd>법무사 보수기준에 따라 계산합니다. 기준이 바뀌면 새 기준으로 고쳐 보냅니다.</dd></div>
+   <div><dt>시행일에 맞춰</dt><dd>송달료처럼 시행일이 미리 정해진 금액은 미리 넣어 두어, 그날부터 새 금액으로 계산합니다. 계산하는 날에 시행 중인 금액을 씁니다.</dd></div>
+   <div><dt>등기 서식</dt><dd>인터넷등기소 서식 원본에 값을 채웁니다. 서식이 바뀌면 새 서식으로 바꿔 보냅니다.</dd></div>
+   <div><dt>업데이트 받기</dt><dd>켤 때와 쓰는 동안 30분마다 새 판이 있는지 확인해 알려 드리고, 프로그램을 닫을 때 설치할 수 있습니다. 홈페이지에서 따로 내려받아 다시 설치할 필요가 없습니다. 업데이트는 요금에 포함되어 있습니다.</dd></div>
+  </dl>
+  <p class="note">개정 내용은 사람이 법제처 원문과 맞춰 본 뒤에 반영합니다. 계산식이 저절로 바뀌게 두지 않는 것은, 잘못 읽힌 숫자가 사무소 견적에 그대로 들어가지 않게 하려는 것입니다.</p>
+ </div>
+</div></section>
+
+<!-- howto-20261202: 사용법 영상 6편(강의실형 A안). 영상이 서버에 올라가면 howto 패치가 이 칸을 실제 재생기로 바꿈 -->
+<section class="hw" id="howto"><div class="container">
+ <h2>여섯 편이면, 내일부터 바로 씁니다</h2>
+ <p class="lead">설명서 순서 그대로, 실제 프로그램 화면에 자막을 달았습니다. 한 편 4~6분.</p>
+ <div class="stage">
+  <div class="player"><div class="cov"><small>2편, 4:21</small><b>등기사건 처음부터 끝까지</b></div><button class="play" type="button" aria-label="2편 재생" aria-disabled="true"><i></i></button></div>
+  <div class="side"><p class="s1">2편 목차</p><p class="s2">누르면 그 장면부터</p>
+   <ol><li class="on"><span>0:06</span>새 사건 만들기</li><li><span>1:03</span>비용 산출</li><li><span>1:51</span>비용내역서·영수증</li><li><span>2:45</span>등기서류 만들기</li><li><span>3:31</span>접수와 완료</li></ol></div>
+ </div>
+ <ol class="eps">
+  <li class="ep"><div class="n">1편</div><div class="tt">설치·첫 설정</div><div class="d">5:50</div></li>
+  <li class="ep on" aria-current="true"><div class="n">2편, 보는 중</div><div class="tt">등기사건</div><div class="d">4:21</div></li>
+  <li class="ep"><div class="n">3편</div><div class="tt">송무·회생·파산</div><div class="d">4:04</div></li>
+  <li class="ep"><div class="n">4편</div><div class="tt">사건부·세금계산서</div><div class="d">4:09</div></li>
+  <li class="ep"><div class="n">5편</div><div class="tt">임원 임기·거래처</div><div class="d">4:03</div></li>
+  <li class="ep"><div class="n">6편</div><div class="tt">PC끼리 함께 쓰기</div><div class="d">4:04</div></li>
+ </ol>
+ <p class="foot">1.0.745 화면입니다. 이름·주소·금액은 모두 가상 자료이고, 자막으로 설명합니다(음성 없음).</p>
+</div></section>
+
+<section class="s" id="demo"><div class="container">
+ <div class="head"><h2>실제 화면으로 보기</h2><p>실제 프로그램 화면을 찍은 영상입니다. 이름·주소·금액은 모두 가상 자료입니다.</p></div>
+ <div class="vids">
+  <div class="vid"><video src="/demo1.mp4" poster="/poster1.jpg" controls muted playsinline preload="none" aria-label="비용산출"></video><p class="cap"><b>비용산출</b><span>주소와 거래가액으로 세금·채권·보수 계산</span></p></div>
+  <div class="vid"><video src="/demo2.mp4" poster="/poster2.jpg" controls muted playsinline preload="none" aria-label="등기 서류 만들기"></video><p class="cap"><b>등기 서류 만들기</b><span>안건을 고르면 신청서·의사록·위임장</span></p></div>
+  <div class="vid"><video src="/demo3.mp4" poster="/poster3.jpg" controls muted playsinline preload="none" aria-label="기일통지서 읽기"></video><p class="cap"><b>기일통지서 읽기</b><span>통지서를 읽어 사건을 찾고 기일 등록</span></p></div>
+ </div>
+ <div class="reelhead"><h3>사용 화면 짧은 영상</h3><p class="small reelnote">짧은 영상은 소리 없는 33~38초 영상입니다. 실제 프로그램 화면을 장면별로 찍어 자막과 커서를 더했고, 시가표준액·채권할인율은 예시 값입니다. 등기서류를 제출하기 전에는 원본과 대조하세요.</p></div>
+ <div class="rail" role="region" tabindex="0" aria-label="사용 화면 짧은 영상 7편, 옆으로 넘겨 보기">
+  <div class="vid"><video src="/reel/r1.mp4" poster="/reel/r1.jpg" controls muted playsinline preload="none" aria-label="등기부 → 비용내역서"></video><p class="cap"><b>등기부 → 비용내역서</b><span>등기부 PDF를 끌어다 놓아 부동산의 표시를 채우고 비용내역서까지</span></p></div>
+  <div class="vid"><video src="/reel/r2.mp4" poster="/reel/r2.jpg" controls muted playsinline preload="none" aria-label="영수증 · 사건부"></video><p class="cap"><b>영수증과 사건부</b><span>사건부에서 보관용 영수증을 한 달 치 한 번에 인쇄</span></p></div>
+  <div class="vid"><video src="/reel/r3.mp4" poster="/reel/r3.jpg" controls muted playsinline preload="none" aria-label="임원 임기 알림"></video><p class="cap"><b>임원 임기 알림</b><span>만료가 다가온 법인과 의뢰인에게 보낼 안내 카드</span></p></div>
+  <div class="vid"><video src="/reel/r4.mp4" poster="/reel/r4.jpg" controls muted playsinline preload="none" aria-label="엑셀 사건부 옮기기"></video><p class="cap"><b>엑셀 사건부 옮기기</b><span>가져오기 전에 새로 올릴 줄과 합칠 줄을 먼저 확인</span></p></div>
+  <div class="vid"><video src="/reel/r5.mp4" poster="/reel/r5.jpg" controls muted playsinline preload="none" aria-label="등기서류 만들기"></video><p class="cap"><b>등기서류 만들기</b><span>매매계약서 칸에 적은 내용이 위임장·신고서로</span></p></div>
+  <div class="vid"><video src="/reel/r6.mp4" poster="/reel/r6.jpg" controls muted playsinline preload="none" aria-label="바로빌로 세금계산서 발급"></video><p class="cap"><b>세금계산서 발급</b><span>사건부에서 골라 바로빌로 세금계산서·현금영수증 발급</span></p></div>
+  <div class="vid"><video src="/reel/r7.mp4" poster="/reel/r7.jpg" controls muted playsinline preload="none" aria-label="위임인 한 번 입력"></video><p class="cap"><b>위임인 한 번 입력</b><span>사건목록·거래처·사건부까지 이어집니다</span></p></div>
+ </div>
+</div></section>
+
+<section class="s price" id="price"><div class="container">
+ <div class="head"><h2>요금</h2><p>모든 요금제에 모든 기능과 업데이트가 들어 있습니다. 부가가치세 포함, 매월 자동 결제입니다.</p></div>
+ <ul class="plans">
+  <li class="plan"><h3>기본</h3><p class="who">혼자 또는 작은 사무소</p><p class="won">44,000원<small>/월</small></p><dl><div><dt>설치</dt><dd>PC 3대</dd></div><div><dt>법령 AI</dt><dd>월 100건</dd></div></dl></li>
+  <li class="plan pick"><h3>표준</h3><p class="who">법무사 1명과 사무원 5명까지, 사무소 전원</p><p class="won">55,000원<small>/월</small></p><dl><div><dt>설치</dt><dd>PC 6대</dd></div><div><dt>법령 AI</dt><dd>월 200건</dd></div></dl></li>
+  <li class="plan"><h3>확장</h3><p class="who">법무사 2명 합동사무소까지</p><p class="won">77,000원<small>/월</small></p><dl><div><dt>설치</dt><dd>PC 12대</dd></div><div><dt>법령 AI</dt><dd>월 400건</dd></div></dl></li>
+ </ul>
+ <p class="after small">처음 30일은 카드 등록 없이 모든 기능을 무료로 씁니다. <a href="/pricing">요금제 자세히 보기</a></p>
+ <div class="promo" id="promo">
+  <p class="big"><b>다른 프로그램에서 옮겨 오거나 소개받은 사무소는 처음 3개월 30% 할인</b><br>기본 월 <span class="vh">정가 </span><s>44,000원</s> → 처음 3개월 월 30,800원(부가세 포함)</p>
+  <details><summary>옮겨 오는 사무소와 소개 조건</summary>
+   <p class="small"><b>옮겨 오는 사무소.</b> 4개월째부터 정가 월 44,000원(부가세 포함)입니다. 30일 무료 체험은 똑같이 드립니다. 확인 자료(결제 내역이나 쓰던 프로그램 화면 1장)를 내면 첫 유료 결제부터 3개월 동안 할인되며(첫 결제 전에 확인이 끝나야 3개월 모두 할인), 같은 사업자등록번호에 한 번입니다.</p>
+   <p class="small"><b>소개.</b> 소개받은 사무소는 첫 결제부터 3개월 동안 요금을 30% 할인받고, 소개한 사무소는 소개받은 사무소가 첫 결제를 하면 이용 기간이 1개월 늘어납니다. 4개월째부터 정가 월 44,000원(부가세 포함)입니다. 1년 결제는 3개월 할인 금액을 첫해에 한 번 뺍니다. 무료 체험만 하고 결제하지 않으면 주지 않으며, 청약을 철회하면 연장은 되돌립니다. 가입할 때 소개한 사무소의 가입 이메일을 적으면 되고, 같은 사업자등록번호끼리는 안 됩니다. 옮겨 오는 사무소 할인과 함께 또는 이어서 받을 수 없고, 하나만 드립니다.</p>
+  </details>
+  <p class="small more"><a href="/pricing#promo">요금제별 할인가·조건 자세히 보기</a></p>
+ </div>
+ <div class="acts"><a class="btn main" href="/trial">30일 무료로 써 보기</a></div>
+</div></section>
+
+<section class="s tight" id="manual"><div class="container two">
+ <div class="box">
+  <h2>사용설명서</h2>
+  <p>가입하지 않아도 누구나 볼 수 있습니다. 화면 그림은 모두 가상 자료이고, 쓰시는 판과 조금 다를 수 있습니다.</p>
+  <ul>
+   <li><a href="/manual/lexnote_manual.pdf" target="_blank" rel="noopener">사용설명서 (PDF 33쪽)<span>설치, 첫 설정, 첫 사건을 견적부터 계산서까지</span></a></li>
+   <li><a href="/manual/lexnote_features.pdf" target="_blank" rel="noopener">편리한 기능 설명서 (PDF 36쪽)<span>등기서류, 사건부·영수증, 법령 AI</span></a></li>
+  </ul>
+ </div>
+ <div class="box">
+  <h2>휴대폰·패드 앱</h2>
+  <p>안드로이드·아이폰 앱을 만들고 있습니다. 출시일이 정해지면 내 계정과 메일로 알려 드립니다. 지금 요금제에는 Windows 프로그램만 포함됩니다.</p>
+ </div>
+</div></section>
+
+<section class="s tight promise" id="promise"><div class="container split">
+ <h2>렉스노트가 서비스를 끝내게 되더라도</h2>
+ <div><p>사건 자료는 처음부터 사무소 PC와 NAS에 저장됩니다. 서비스를 끝내게 되면 90일 전에 사무소마다 알리고 남은 기간의 요금을 돌려드립니다. 설치된 프로그램은 기간 제한 없이 쓰시도록 사용 확인을 풀어 드리고, 업데이트·법령 AI처럼 서버를 거치는 기능만 멈춥니다. 자료를 일반 형식으로 꺼내는 기능과 방법을 드리고, 소스코드를 공개합니다.</p><a class="ref" href="/terms#a23-2">이용약관 제23조의2</a></div>
+</div></section>
+
+<section class="s tight faq" id="faq"><div class="container split">
+ <div><h2>자주 묻는 질문</h2>
+  <div class="contact"><p>도입·시연 문의<br><a href="mailto:admin@lexnote.co.kr">admin@lexnote.co.kr</a><br>055-275-1187</p>
+   <div class="acts"><a class="btn ink" href="https://pf.kakao.com/_RuxneX" target="_blank" rel="noopener">카카오톡으로 물어보기</a><a class="btn ink" href="/remote">원격지원 받기</a></div></div></div>
+ <div class="qa">
+  <details><summary>사건 자료가 외부로 나가나요?</summary><p>사건 자료는 사무소 PC에 저장됩니다. PC끼리 함께 쓰기를 켜면 사무소 정보·임원 임기관리·거래처·사건부·사건목록을 PC끼리 맞추려고 서버에 맡기지만, PC에서 사무소 열쇠로 잠가 보내므로 렉스노트 서버와 렉스노트도 내용을 볼 수 없습니다. 주소 조회·전자세금계산서 발급처럼 기관을 거치는 기능은 그때 필요한 값만 보냅니다. 주소·건축물대장 같은 공개 자료를 조회할 때도 주민등록번호 같은 개인정보는 보내지 않습니다. 법령 AI에 쓴 질문 글은 답을 만들 때만 렉스노트 서버와 AI 처리 업체(Anthropic, 미국)로 보내고 서버에 저장하지 않으며, 주민등록번호·전화번호·계좌번호는 보내기 전에 PC에서 자동으로 가립니다.</p></details>
+  <details><summary>해지하거나 환불받을 수 있나요?</summary><p>내 계정에서 언제든 해지할 수 있고 위약금은 없습니다. 결제 7일 안에 사용 키를 등록하기 전이면 전액 환불(청약철회)됩니다. 해지해도 사무소 PC의 자료는 그대로 남습니다. <a href="/refund">환불·해지 안내</a></p></details>
+  <details><summary>어떤 환경에서 쓰나요?</summary><p>Windows PC에 설치해 씁니다. 서류를 한글 파일(hwpx)로 만들기 때문에 한글 프로그램이 필요합니다.</p></details>
+  <details><summary>PC를 바꾸거나 더 늘리려면요?</summary><p>내 계정에서 안 쓰는 PC를 빼면 그 자리에 새 PC를 등록할 수 있습니다. 더 많이 쓰려면 요금제를 바꾸면 됩니다.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="container">
+ <a class="brand" href="/" translate="no">렉스노트</a>
+ <div class="ln"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a><a href="/refund">환불·해지 안내</a><a href="/pricing">요금제</a><a href="/download">내려받기</a><a href="/remote">원격지원</a><a href="/notice">공지사항</a><a href="https://www.instagram.com/lex_note_/" target="_blank" rel="noopener">Instagram @lex_note_</a><a href="https://pf.kakao.com/_RuxneX" target="_blank" rel="noopener">카카오톡 채널 렉스노트</a></div>
+ <p class="biz"><span>상호 렉스노트(LexNote)</span><span>대표 박현재</span><span>사업자등록번호 388-58-01045</span><span>통신판매업 신고번호 제2026-김해장유-0500호</span></p>
+ <p class="biz"><span>주소 경상남도 김해시 장유로 500, 102동 3505호(신문동)</span><span>전화 055-275-1187</span><span>이메일 admin@lexnote.co.kr</span><span>개인정보 보호책임자 박현재</span></p>
+ <p class="copy">© 2026 렉스노트. 이 페이지의 화면 예시는 모두 가상 자료입니다.</p>
+</div></footer>
+<script>
+document.documentElement.classList.add('js');
+fetch('/api/me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(j&&j.login){var a=document.getElementById('navLogin');a.textContent='내 계정';a.href='/account'}}).catch(function(){});
+(function(){var tabs=[].slice.call(document.querySelectorAll('#features [role=tab]'));
+function pick(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;var pn=document.getElementById(x.getAttribute('aria-controls'));if(pn)pn.hidden=!on});if(focus)t.focus()}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t)});t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];else if(k==='Home')n=tabs[0];else if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();pick(n,true)}})});})();
+</script>
+</body></html>
