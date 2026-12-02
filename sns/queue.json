@@ -1040,25 +1040,34 @@
   "type": "REELS",
   "file": "w1/rday06.mp4",
   "caption": "사건 자료는 사무소 PC와 내부 저장소(NAS)에만 둡니다.\n주민등록번호는 암호화해 보관하고, 사건목록 화면에는 앞 6자리만 보입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
-  "status": "pending",
+  "status": "posted",
   "slot": "evening",
-  "thumb_ms": 14666
+  "thumb_ms": 14666,
+  "media_id": "18095334446221058",
+  "permalink": "https://www.instagram.com/reel/DgcMme3TabL/",
+  "posted_at": "2026-12-02T09:08:46.330519+00:00"
  },
  {
   "date": "2026-12-02",
   "type": "IMAGE",
   "file": "w1/day06.jpg",
   "caption": "사건 자료는 사무소 PC와 내부 저장소(NAS)에만 둡니다.\n주민등록번호는 암호화해 보관하고, 사건목록 화면에는 앞 6자리만 보입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
-  "status": "pending",
-  "slot": "evening"
+  "status": "posted",
+  "slot": "evening",
+  "media_id": null,
+  "permalink": "https://www.instagram.com/p/DgcMydrlbsZ/",
+  "posted_at": "2026-12-02T09:09:52+00:00"
  },
  {
   "date": "2026-12-02",
   "slot": "evening",
   "type": "STORIES",
   "file": "story/w1_rday06.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18069557339512587",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4043190454900250098",
+  "posted_at": "2026-12-02T10:04:50.137557+00:00"
  },
  {
   "date": "2026-12-03",
