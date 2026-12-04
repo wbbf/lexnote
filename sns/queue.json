@@ -1200,17 +1200,23 @@
   "type": "REELS",
   "file": "w2/reelA.mp4",
   "caption": "주소 찾고 거래가액 넣으면 세금·채권·보수가 한 번에.\n렉스노트 비용산출 화면입니다. 화면 속 이름·주소·금액은 모두 가상 자료입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #실무팁",
-  "status": "pending",
+  "status": "posted",
   "slot": "evening",
-  "thumb_ms": 9000
+  "thumb_ms": 9000,
+  "media_id": "18021474599974943",
+  "permalink": "https://www.instagram.com/reel/Dghdz8gzRNe/",
+  "posted_at": "2026-12-04T10:15:23.316601+00:00"
  },
  {
   "date": "2026-12-04",
   "slot": "evening",
   "type": "STORIES",
   "file": "story/w2_reelA.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "17957926866293309",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4044645894233980603",
+  "posted_at": "2026-12-04T10:16:34.586407+00:00"
  },
  {
   "date": "2026-12-05",
