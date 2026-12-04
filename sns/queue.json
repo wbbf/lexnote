@@ -1223,25 +1223,34 @@
   "type": "REELS",
   "file": "w2/rintro.mp4",
   "caption": "임원 임기 만료, 놓치지 않게.\n렉스노트는 거래처 법인 임원을 만료일 순으로 보여 주고, 만료가 다가오면 사무소 메일로 알려 주며, 여러 회사 안내문을 한꺼번에 만듭니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #실무팁",
-  "status": "pending",
+  "status": "posted",
   "slot": "morning",
-  "thumb_ms": 14666
+  "thumb_ms": 14666,
+  "media_id": "17955442803050411",
+  "permalink": "https://www.instagram.com/reel/Dgi1wyYBBHU/",
+  "posted_at": "2026-12-04T23:03:49.585317+00:00"
  },
  {
   "date": "2026-12-05",
   "type": "IMAGE",
   "file": "w2/intro.jpg",
   "caption": "임원 임기 만료, 놓치지 않게.\n렉스노트는 거래처 법인 임원을 만료일 순으로 보여 주고, 만료가 다가오면 사무소 메일로 알려 주며, 여러 회사 안내문을 한꺼번에 만듭니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #실무팁",
-  "status": "pending",
-  "slot": "morning"
+  "status": "posted",
+  "slot": "morning",
+  "media_id": "17999220165060422",
+  "permalink": "https://www.instagram.com/p/Dgi18S-EWfS/",
+  "posted_at": "2026-12-04T23:04:56+00:00"
  },
  {
   "date": "2026-12-05",
   "slot": "morning",
   "type": "STORIES",
   "file": "story/w2_rintro.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18106319189652994",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045033517575318117",
+  "posted_at": "2026-12-04T23:06:40.704564+00:00"
  },
  {
   "date": "2026-12-05",
