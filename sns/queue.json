@@ -1269,17 +1269,23 @@
   "type": "REELS",
   "file": "w2/reelB.mp4",
   "caption": "기일통지서를 읽어 사건을 찾고 기일을 등록합니다.\n맞는 사건이 정확히 하나일 때만 자동 등록하고, 알림은 7일 전·전날·당일입니다. 화면 속 자료는 모두 가상입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #실무팁",
-  "status": "pending",
+  "status": "posted",
   "slot": "evening",
-  "thumb_ms": 9000
+  "thumb_ms": 9000,
+  "media_id": "18144365050755146",
+  "permalink": "https://www.instagram.com/reel/Dgj66DRBqKJ/",
+  "posted_at": "2026-12-05T09:08:08.525178+00:00"
  },
  {
   "date": "2026-12-05",
   "slot": "evening",
   "type": "STORIES",
   "file": "story/w2_reelB.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18224622256352861",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045336817528465294",
+  "posted_at": "2026-12-05T09:09:17.444757+00:00"
  },
  {
   "date": "2026-12-06",
