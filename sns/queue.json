@@ -1292,25 +1292,34 @@
   "slot": "morning",
   "type": "REELS",
   "file": "w3/m06.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "세금계산서, 또 따로 입력하나요?\n아니요, 사건에 적힌 금액 그대로 전자세금계산서를 발급합니다.\n· 사건 금액으로 발급·취소\n· 나눠 받는 비용은 분할 발급\n· 거래처 정보가 그대로 이어짐\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
-  "thumb_ms": 16666
+  "thumb_ms": 16666,
+  "media_id": "18105548855647798",
+  "permalink": "https://www.instagram.com/reel/DglfuITJIxD/",
+  "posted_at": "2026-12-05T23:49:02.230538+00:00"
  },
  {
   "date": "2026-12-06",
   "slot": "morning",
   "type": "IMAGE",
   "file": "w3/c_m06.jpg",
-  "status": "pending",
-  "caption": "세금계산서, 또 따로 입력하나요?\n아니요, 사건에 적힌 금액 그대로 전자세금계산서를 발급합니다.\n· 사건 금액으로 발급·취소\n· 나눠 받는 비용은 분할 발급\n· 거래처 정보가 그대로 이어짐\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화"
+  "status": "posted",
+  "caption": "세금계산서, 또 따로 입력하나요?\n아니요, 사건에 적힌 금액 그대로 전자세금계산서를 발급합니다.\n· 사건 금액으로 발급·취소\n· 나눠 받는 비용은 분할 발급\n· 거래처 정보가 그대로 이어짐\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
+  "media_id": "17881733646565836",
+  "permalink": "https://www.instagram.com/p/Dglf6TrgNaA/",
+  "posted_at": "2026-12-05T23:50:08+00:00"
  },
  {
   "date": "2026-12-06",
   "slot": "morning",
   "type": "STORIES",
   "file": "story/w3_m06.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18120764036127856",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045781047605723341",
+  "posted_at": "2026-12-05T23:51:53.364821+00:00"
  },
  {
   "date": "2026-12-06",
