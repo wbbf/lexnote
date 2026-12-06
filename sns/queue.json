@@ -986,8 +986,12 @@
   "slot": "evening",
   "type": "STORIES",
   "file": "story/w2_rtip3.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18116596585881085",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045899547489900043",
+  "posted_at": "2026-12-06T03:47:19.791405+00:00",
+  "note": "12-06 밀린 것 한꺼번에 게시"
  },
  {
   "date": "2026-12-02",
@@ -2212,24 +2216,36 @@
   "slot": "lunch",
   "type": "STORIES",
   "file": "story/hf_03.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "17966937390249747",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045901130135136385",
+  "posted_at": "2026-12-06T03:50:30.328381+00:00",
+  "note": "12-06 밀린 것 한꺼번에 게시"
  },
  {
   "date": "2026-12-03",
   "slot": "lunch",
   "type": "IMAGE",
   "file": "hf/hf04.jpg",
-  "status": "pending",
-  "caption": "보정기한, 달력 펴고 세시나요?\n보정명령 PDF에서 'N일 이내'를 읽어 송달일부터 기한을 계산합니다.\n· 말일이 토요일·공휴일이면 다음 날로\n· 진행 단계를 '보정'으로 바꾸고 따로 모아 봄\n· 3일 전·전날·당일 아침에 알림\n근거: 민법 제161조\n화면·이름·번호는 가상 예시입니다.\n\n#렉스노트 #숨은기능 #법무사 #법무사사무소 #사무장 #업무자동화"
+  "status": "posted",
+  "caption": "보정기한, 달력 펴고 세시나요?\n보정명령 PDF에서 'N일 이내'를 읽어 송달일부터 기한을 계산합니다.\n· 말일이 토요일·공휴일이면 다음 날로\n· 진행 단계를 '보정'으로 바꾸고 따로 모아 봄\n· 3일 전·전날·당일 아침에 알림\n근거: 민법 제161조\n화면·이름·번호는 가상 예시입니다.\n\n#렉스노트 #숨은기능 #법무사 #법무사사무소 #사무장 #업무자동화",
+  "media_id": "18118295726109329",
+  "permalink": "https://www.instagram.com/p/DgeMLt1iSHR/",
+  "posted_at": "2026-12-03T03:43:04+0000",
+  "note": "12-03 403 뒤 실제 게시됨, 12-06 확인 기록"
  },
  {
   "date": "2026-12-03",
   "slot": "lunch",
   "type": "STORIES",
   "file": "story/hf_04.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18137750959818206",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045902728593296448",
+  "posted_at": "2026-12-06T03:53:39.693500+00:00",
+  "note": "12-06 밀린 것 한꺼번에 게시"
  },
  {
   "date": "2026-12-05",
@@ -2486,7 +2502,11 @@
   "type": "STORIES",
   "file": "story/grow_01.jpg",
   "caption": "",
-  "status": "pending"
+  "status": "posted",
+  "media_id": "18426284623158439",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4045904322092838887",
+  "posted_at": "2026-12-06T03:56:49.308768+00:00",
+  "note": "12-06 밀린 것 한꺼번에 게시"
  },
  {
   "date": "2026-12-08",
