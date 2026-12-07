@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 sns/post.py:*)",
+      "Bash(cd /home/user/lexnote && python3 sns/post.py:*)"
+    ]
+  }
+}
