@@ -1536,25 +1536,35 @@
   "slot": "morning",
   "type": "REELS",
   "file": "w3/m09.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "이율이 바뀌고 일부만 갚았다면, 이자는?\n렉스노트는 이율 변경과 일부 변제까지 넣어 계산표로 정리합니다.\n· 기간별 이율 변경 반영\n· 일부 변제 반영\n· 결과는 계산표로\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
-  "thumb_ms": 12000
+  "thumb_ms": 12000,
+  "media_id": "18159530248529940",
+  "permalink": "https://www.instagram.com/reel/DgtJdp5B8Yr/",
+  "posted_at": "2026-12-08T23:08:31.300440+00:00"
  },
  {
   "date": "2026-12-09",
   "slot": "morning",
   "type": "IMAGE",
   "file": "w3/c_m09.jpg",
-  "status": "pending",
-  "caption": "이율이 바뀌고 일부만 갚았다면, 이자는?\n렉스노트는 이율 변경과 일부 변제까지 넣어 계산표로 정리합니다.\n· 기간별 이율 변경 반영\n· 일부 변제 반영\n· 결과는 계산표로\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화"
+  "status": "posted",
+  "caption": "이율이 바뀌고 일부만 갚았다면, 이자는?\n렉스노트는 이율 변경과 일부 변제까지 넣어 계산표로 정리합니다.\n· 기간별 이율 변경 반영\n· 일부 변제 반영\n· 결과는 계산표로\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
+  "media_id": "17876469351643643",
+  "permalink": "https://www.instagram.com/p/DgtJqNhFqLu/",
+  "posted_at": "2026-12-08T23:09:37+00:00",
+  "note": "403 뒤 실제 게시, /media 확인 후 수동 기록"
  },
  {
   "date": "2026-12-09",
   "slot": "morning",
   "type": "STORIES",
   "file": "story/w3_m09.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "media_id": "18126682378731031",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4047935083621134303",
+  "posted_at": "2026-12-08T23:11:33.946834+00:00"
  },
  {
   "date": "2026-12-09",
