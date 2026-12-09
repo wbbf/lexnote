@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """렉스노트 인스타그램 자동 게시. queue.json에서 오늘(한국 시각) 몫을 찾아 올린다.
+종류: REELS, STORIES, IMAGE(한 장), CAROUSEL(넘겨 보는 여러 장: "files"에 2~10장, "file"은 첫 장).
 사용: python3 sns/post.py [--date YYYY-MM-DD] [--slot morning|evening] [--dry] [--check] [--redo]
 오전 몫은 slot 없음 또는 "morning", 저녁 몫(생활 법률상식)은 slot "evening".
 토큰: 환경 변수 INSTAGRAM_ACCESS_TOKEN (시스템 사용자 토큰, 만료 없음)
@@ -55,9 +56,23 @@ def fb_publish(page, item):
     except urllib.error.HTTPError as e:
         print(f"페이스북 게시 실패 {e.code}: {e.read().decode()[:300]}"); return None
 
+def wait(cid):
+    for _ in range(60):                       # 최대 10분 처리 대기
+        s = call("GET", cid, fields="status_code,status")
+        if s.get("status_code") == "FINISHED": return
+        if s.get("status_code") in ("ERROR", "EXPIRED"): raise SystemExit(f"처리 실패: {s}")
+        time.sleep(10)
+    raise SystemExit("처리 시간 초과")
+
 def publish(item):
     url = BASE + urllib.parse.quote(item["file"])
-    if item["type"] == "REELS":
+    if item["type"] == "CAROUSEL":             # 넘겨 보기: 장마다 컨테이너를 만든 뒤 하나로 묶는다(글은 묶음에)
+        kids = []
+        for f in item["files"]:
+            k = call("POST", f"{IG}/media", image_url=BASE + urllib.parse.quote(f), is_carousel_item="true")["id"]
+            wait(k); kids.append(k)
+        c = call("POST", f"{IG}/media", media_type="CAROUSEL", children=",".join(kids), caption=with_site(item["caption"]))
+    elif item["type"] == "REELS":
         c = call("POST", f"{IG}/media", media_type="REELS", video_url=url, caption=with_site(item["caption"]), share_to_feed="true" if item.get("feed") else "false",
                  thumb_offset=str(item.get("thumb_ms", 10000)))   # 표지: 내용이 다 나온 10초 지점
     elif item["type"] == "STORIES":            # 스토리: 세로 이미지 한 장(글 없음)
@@ -65,12 +80,7 @@ def publish(item):
     else:
         c = call("POST", f"{IG}/media", image_url=url, caption=with_site(item["caption"]))
     cid = c["id"]
-    for _ in range(60):                       # 최대 10분 처리 대기
-        s = call("GET", cid, fields="status_code,status")
-        if s.get("status_code") == "FINISHED": break
-        if s.get("status_code") in ("ERROR", "EXPIRED"): raise SystemExit(f"처리 실패: {s}")
-        time.sleep(10)
-    else: raise SystemExit("처리 시간 초과")
+    wait(cid)
     try:
         mid = call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
     except (SystemExit, Exception) as e:      # HTTP 오류뿐 아니라 응답 시간 초과 때도 실제 게시 여부 확인
@@ -128,14 +138,14 @@ def main():
         print(f"{today} {slot}: 올릴 것 없음. 남은 예약 {len(left)}건 {left[:3]}"); return
     page = fb_page() if ("--fb" in args and "--dry" not in args) else None
     for n, x in enumerate(todo):
-        if "--dry" in args: print("올릴 예정:", x["file"]); continue
+        if "--dry" in args: print("올릴 예정:", x["type"], ", ".join(x.get("files") or [x["file"]])); continue
         if n: time.sleep(60)                   # 연달아 올리면 인스타그램이 스팸으로 보고 막는다: 1분 간격
         mid, link = publish(x)
         x.update(status="posted", media_id=mid, permalink=link,
                  posted_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
         save(q)   # 건마다 저장: 중간 오류 때 중복 게시 방지
         print("게시 완료:", x["file"], link)
-        if page and x["type"] != "STORIES":
+        if page and x["type"] not in ("STORIES", "CAROUSEL"):   # 페이스북에는 넘겨 보기를 올리지 않는다
             fid = fb_publish(page, x)
             if fid: x["fb_id"] = fid; print("페이스북 게시 완료:", fid); save(q)
     save(q)
