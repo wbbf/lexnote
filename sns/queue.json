@@ -2728,5 +2728,20 @@
   "media_id": "18148681780595785",
   "permalink": "https://www.instagram.com/reel/DgdsnXSuvLc/",
   "posted_at": "2026-12-02T23:07:58.861020+00:00"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "lexmemo",
+  "type": "IMAGE",
+  "file": "lexmemo/lexmemo01.jpg",
+  "status": "pending",
+  "caption": "전화 메모, 아직 포스트잇에 적어 책상에 붙이시나요?\n렉스메모는 사무실 PC끼리 전화 메모를 주고받는 포스트잇 프로그램입니다.\n· 받는 즉시 '딩-동' 소리와 함께 화면 맨 위에(치던 글자는 메모로 넘어가지 않음)\n· 꺼진 PC에도 보내 두면 다음에 켤 때 저절로 전달\n· 받은 사람이 읽고 닫으면 보낸 사람에게 '확인함'\n· 받은 메모를 다른 직원에게 그대로 전달\n· 서버를 거치지 않고 같은 사무실 PC끼리 직접\nWindows 10·11용 실행 파일 하나, 사용 키 없이 씁니다.\n화면·이름·번호는 가상 예시입니다.\n\n▶ 렉스메모 내려받기: lexnote.co.kr → 내려받기\n프로필 링크를 누르면 홈페이지로 바로 갑니다.\n\n#렉스메모 #렉스노트 #전화메모 #포스트잇 #법무사 #법무사사무소 #사무장 #업무자동화"
+ },
+ {
+  "date": "2026-12-09",
+  "slot": "lexmemo",
+  "type": "STORIES",
+  "file": "story/lexmemo_01.jpg",
+  "status": "pending"
  }
 ]
