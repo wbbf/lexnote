@@ -1651,9 +1651,13 @@
   "slot": "lunch",
   "type": "REELS",
   "file": "lunch/k18.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "하루 몇 시간까지 일할 수 있나요?\n기본 근로시간은 휴게시간을 빼고 1주 40시간, 1일 8시간을 넘을 수 없습니다.\n· 지휘·감독 아래 대기시간도 근로시간\n· 상시 5명 이상 사업장 기준(4명 이하는 일부 규정만 적용)\n근거: 근로기준법 제50조, 제11조\n일반 안내이며 개별 사안은 전문가와 상담하세요.\n\n#렉스노트 #법률상식 #근로기준법 #직장인 #법무사",
-  "thumb_ms": 16666
+  "thumb_ms": 16666,
+  "creation_id": "17964449121034647",
+  "media_id": "17899596744615766",
+  "permalink": "https://www.instagram.com/reel/DgwkJ78hukE/",
+  "posted_at": "2026-12-10T06:59:27.666297+00:00"
  },
  {
   "date": "2026-12-10",
@@ -2631,7 +2635,8 @@
   "type": "IMAGE",
   "file": "grow/g03.jpg",
   "caption": "완성된 프로그램이 아니라, 함께 자라는 동료입니다.\n현장에서 매일 쓰며 고치고, 고친 것을 다시 씁니다. 지금 1.0.708까지 판을 올린 것만 600번이 넘습니다.\n판 번호는 이 사무소에서 쓰는 판 기준이며, 고객용 판은 모아서 매주 월요일 나갑니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #업무프로그램 #업데이트",
-  "status": "pending"
+  "status": "pending",
+  "creation_id": "17964449460034647"
  },
  {
   "date": "2026-12-10",
@@ -2639,7 +2644,11 @@
   "type": "STORIES",
   "file": "story/grow_03.jpg",
   "caption": "",
-  "status": "pending"
+  "status": "posted",
+  "creation_id": "17964449631034647",
+  "media_id": "18153011830681360",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4048896753752125045",
+  "posted_at": "2026-12-10T07:02:23.879531+00:00"
  },
  {
   "date": "2026-12-12",
