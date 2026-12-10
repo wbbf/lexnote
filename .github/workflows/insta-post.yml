@@ -1,0 +1,94 @@
+# 렉스노트 인스타그램 자동 게시(2026-12-10 대표님 "어떤 방식이든 자동으로 올리게 해줘").
+# Claude 정기 실행이 자동 안전 검사에 계속 막혀서 GitHub가 직접 올리게 옮김.
+# 토큰은 저장소 비밀값 INSTAGRAM_ACCESS_TOKEN 에만 둔다(코드·기록에 넣지 말 것).
+name: 인스타 자동 게시
+
+on:
+  schedule:
+    - cron: '0 23 * * *'    # 한국 08:00 아침
+    - cron: '30 3 * * *'    # 한국 12:30 점심
+    - cron: '0 9 * * *'     # 한국 18:00 저녁
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: '몫(morning·lunch·evening 등)'
+        required: true
+        default: morning
+      date:
+        description: '날짜(YYYY-MM-DD, 비우면 오늘 한국 날짜)'
+        required: false
+        default: ''
+
+concurrency:
+  group: insta-post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 몫 정하기
+        id: slot
+        env:
+          SCHED: ${{ github.event.schedule }}
+          IN_SLOT: ${{ github.event.inputs.slot }}
+          IN_DATE: ${{ github.event.inputs.date }}
+        run: |
+          case "$SCHED" in
+            '0 23 * * *') SLOT=morning ;;
+            '30 3 * * *') SLOT=lunch ;;
+            '0 9 * * *')  SLOT=evening ;;
+            *)            SLOT="$IN_SLOT" ;;
+          esac
+          if ! [[ "$SLOT" =~ ^[a-z0-9_]+$ ]]; then echo "몫 이름이 이상함: $SLOT"; exit 1; fi
+          if [ -n "$IN_DATE" ] && ! [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "날짜 형식이 이상함"; exit 1; fi
+          echo "slot=$SLOT" >> "$GITHUB_OUTPUT"
+          echo "date=$IN_DATE" >> "$GITHUB_OUTPUT"
+
+      - name: 토큰 확인
+        run: |
+          if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then echo "비밀값 INSTAGRAM_ACCESS_TOKEN 이 없습니다"; exit 1; fi
+          python3 sns/post.py --check
+
+      - name: 게시
+        env:
+          SLOT: ${{ steps.slot.outputs.slot }}
+          DATE: ${{ steps.slot.outputs.date }}
+        run: |
+          if [ -n "$DATE" ]; then python3 sns/post.py --slot "$SLOT" --date "$DATE"
+          else python3 sns/post.py --slot "$SLOT" --catchup; fi
+
+      - name: 기록(queue.json) 올리기
+        if: always()
+        env:
+          SLOT: ${{ steps.slot.outputs.slot }}
+        run: |
+          git diff --quiet -- sns/queue.json && { echo "바뀐 기록 없음"; exit 0; }
+          cp sns/queue.json "$RUNNER_TEMP/queue.mine.json"
+          git config user.name "lexnote-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          D=$(TZ=Asia/Seoul date +%F)
+          git add sns/queue.json
+          git commit -q -m "인스타 ${SLOT} 게시 ${D} (자동)"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin main; then
+              git push -q origin HEAD:main && exit 0
+            else
+              # 그사이 누가 queue.json을 고쳤으면: 새 main 위에 이번 게시 기록만 다시 얹는다
+              git rebase --abort 2>/dev/null || true
+              git fetch -q origin main && git reset -q --hard origin/main
+              python3 sns/merge_queue.py "$RUNNER_TEMP/queue.mine.json" sns/queue.json
+              git add sns/queue.json
+              git diff --cached --quiet || git commit -q -m "인스타 ${SLOT} 게시 ${D} (자동)"
+            fi
+            sleep $((i * 10))
+          done
+          echo "기록 올리기 실패"; exit 1

@@ -64,7 +64,7 @@ def wait(cid):
         time.sleep(10)
     raise SystemExit("처리 시간 초과")
 
-def publish(item):
+def publish(item, keep=None):
     url = BASE + urllib.parse.quote(item["file"])
     if item["type"] == "CAROUSEL":             # 넘겨 보기: 장마다 컨테이너를 만든 뒤 하나로 묶는다(글은 묶음에)
         kids = []
@@ -81,6 +81,7 @@ def publish(item):
         c = call("POST", f"{IG}/media", image_url=url, caption=with_site(item["caption"]))
     cid = c["id"]
     wait(cid)
+    if keep: keep(cid)                        # 게시 요청 전에 컨테이너 id를 기록: 응답을 못 받아도 다음 실행이 정확히 확인
     try:
         mid = call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
     except (SystemExit, Exception) as e:      # HTTP 오류뿐 아니라 응답 시간 초과 때도 실제 게시 여부 확인
@@ -93,24 +94,38 @@ def publish(item):
     except (SystemExit, Exception) as e: print("주소 조회 실패(게시는 됨):", e); info = {}   # 게시된 건은 반드시 기록되게
     return mid, info.get("permalink")
 
+def recent_match(item, hours, used=()):
+    """최근 hours시간 안에 같은 종류·같은 캡션 머리로 올라간 게시물 id. 없으면 None(스토리는 캡션이 없어 확인 못 함)."""
+    if item["type"] == "STORIES": return None
+    rows = call("GET", f"{IG}/media", fields="id,timestamp,caption,media_product_type", limit="50").get("data", [])
+    want = "REELS" if item["type"] == "REELS" else "FEED"
+    head = with_site(item.get("caption") or "")[:40]
+    if len(head.strip()) < 10: return None     # 캡션이 없거나 짧으면 다른 글과 헷갈리므로 확인하지 않음
+    since = time.time() - hours * 3600
+    for r in rows:
+        if r["id"] in used: continue           # 다른 예약에 이미 기록된 게시물은 제외(같은 글을 일부러 다시 올리는 경우)
+        if r.get("media_product_type") != want or not (r.get("caption") or "").startswith(head): continue
+        if datetime.datetime.strptime(r["timestamp"], "%Y-%m-%dT%H:%M:%S%z").timestamp() >= since: return r["id"]
+    return None
+
 def published_id(cid, item):
-    """게시 요청이 오류로 끝났을 때: 컨테이너 상태가 PUBLISHED면 방금 올라간 게시물 id를 찾아 돌려준다. 아니면 None."""
-    time.sleep(20)
-    try:
-        if call("GET", cid, fields="status_code").get("status_code") != "PUBLISHED": return None
-        since = time.time() - 900               # 최근 15분 안에 올라간 것만
-        if item["type"] == "STORIES":
-            rows = call("GET", f"{IG}/stories", fields="id,timestamp").get("data", [])
-        else:
-            rows = call("GET", f"{IG}/media", fields="id,timestamp,caption,media_product_type", limit="10").get("data", [])
-            want = "REELS" if item["type"] == "REELS" else "FEED"
-            head = with_site(item.get("caption") or "")[:40]
-            rows = [r for r in rows if r.get("media_product_type") == want and (r.get("caption") or "").startswith(head)]
-        for r in rows:
-            t = datetime.datetime.strptime(r["timestamp"], "%Y-%m-%dT%H:%M:%S%z").timestamp()
-            if t >= since: return r["id"]
-    except (SystemExit, Exception) as e:
-        print("게시 여부 확인 실패:", str(e)[:120])
+    """게시 요청이 오류로 끝났을 때 실제로 올라갔는지 확인해 게시물 id를 돌려준다. 아니면 None.
+    403 '요청 한도'(code 4) 직후엔 조회도 한동안 막히므로 20초·1분·2분·3분 간격으로 다시 본다(2026-12-10)."""
+    for pause in (20, 60, 120, 180):
+        time.sleep(pause)
+        try:
+            st = call("GET", cid, fields="status_code").get("status_code")
+            if st in ("ERROR", "EXPIRED"): return None
+            if item["type"] == "STORIES":
+                if st != "PUBLISHED": continue
+                since = time.time() - 900               # 최근 15분 안에 올라간 스토리
+                for r in call("GET", f"{IG}/stories", fields="id,timestamp").get("data", []):
+                    if datetime.datetime.strptime(r["timestamp"], "%Y-%m-%dT%H:%M:%S%z").timestamp() >= since: return r["id"]
+            else:
+                mid = recent_match(item, 0.25)
+                if mid: return mid
+        except (SystemExit, Exception) as e:
+            print("게시 여부 확인 실패(다시 봄):", str(e)[:120])
     return None
 
 def save(q):                                  # 임시 파일에 쓴 뒤 바꿔치기: 쓰다 죽어도 queue.json이 깨지지 않게
@@ -126,21 +141,41 @@ def main():
         r = call("GET", IG, fields="username")
         print("토큰 정상: 계정", r.get("username"))
         print("페이스북: 게시 안 함(--fb 줄 때만)"); return
-    today = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
-    if "--date" in args: today = args[args.index("--date") + 1]
+    now_kst = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
+    today = now_kst.strftime("%Y-%m-%d")
+    days = [today]
+    if "--date" in args: days = [args[args.index("--date") + 1]]
+    elif "--catchup" in args:                 # 예약 실행: 어제 같은 몫이 빠졌으면 같이 올린다(실행 지연·실패 대비)
+        days = [(now_kst - datetime.timedelta(days=1)).strftime("%Y-%m-%d"), today]
     slot = args[args.index("--slot") + 1] if "--slot" in args else "morning"
     q = json.load(open(QF, encoding="utf-8"))
-    todo = [x for x in q if x["date"] == today and x["status"] == "pending"
+    todo = [x for x in q if x["date"] in days and x["status"] == "pending"
             and x.get("slot", "morning") == slot]
+    todo.sort(key=lambda x: x["date"])
     if "--redo" in args: todo = [x for x in todo if x.get("redo")]   # 다시 만든 영상만 먼저
     if not todo:
         left = [x["date"] for x in q if x["status"] == "pending" and x.get("slot", "morning") == slot]
-        print(f"{today} {slot}: 올릴 것 없음. 남은 예약 {len(left)}건 {left[:3]}"); return
+        print(f"{'·'.join(days)} {slot}: 올릴 것 없음. 남은 예약 {len(left)}건 {left[:3]}"); return
     page = fb_page() if ("--fb" in args and "--dry" not in args) else None
+    failed = []
     for n, x in enumerate(todo):
-        if "--dry" in args: print("올릴 예정:", x["type"], ", ".join(x.get("files") or [x["file"]])); continue
+        if "--dry" in args: print("올릴 예정:", x["date"], x["type"], ", ".join(x.get("files") or [x["file"]])); continue
         if n: time.sleep(60)                   # 연달아 올리면 인스타그램이 스팸으로 보고 막는다: 1분 간격
-        mid, link = publish(x)
+        try:
+            dup = already(x, q)                # 지난 실행이 게시는 하고 기록을 못 했으면 또 올리지 않고 기록만
+        except (SystemExit, Exception) as e:   # 확인을 못 하면 올리지 않는다(중복 게시 방지). 다음 실행이 다시 본다
+            print("중복 확인 실패, 이번엔 건너뜀:", x["file"], str(e)[:120]); failed.append(x["file"]); continue
+        if dup:
+            mid, ts = dup
+            try: link = call("GET", mid, fields="permalink").get("permalink")
+            except (SystemExit, Exception): link = None
+            x.update(status="posted", media_id=mid, permalink=link, posted_at=ts, note="이미 올라가 있어 기록만")
+            save(q); print("이미 올라가 있음(기록만):", x["file"], link); continue
+        def keep(cid, x=x): x["creation_id"] = cid; save(q)
+        try:
+            mid, link = publish(x, keep)
+        except (SystemExit, Exception) as e:   # 한 건이 실패해도 같은 몫의 나머지는 올린다
+            print("게시 실패:", x["file"], str(e)[:300]); failed.append(x["file"]); continue
         x.update(status="posted", media_id=mid, permalink=link,
                  posted_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
         save(q)   # 건마다 저장: 중간 오류 때 중복 게시 방지
@@ -151,5 +186,34 @@ def main():
     save(q)
     left = sum(1 for x in q if x["status"] == "pending")
     print(f"남은 예약 {left}건")
+    if failed: raise SystemExit(f"못 올린 것 {len(failed)}건: {', '.join(failed)}")
+
+def already(x, q):
+    """이미 올라갔는데 기록이 없는 게시물이면 (id, 시각), 아니면 None. 확인 자체가 안 되면 예외.
+    1) 지난 실행이 남긴 컨테이너(creation_id)가 PUBLISHED면 확실히 게시됨 → 최근 게시물에서 찾는다.
+    2) 그 밖엔 최근 72시간 안 같은 종류·같은 캡션 머리(다른 예약에 기록된 id 제외). redo 항목은 확인 안 함."""
+    if x.get("redo"): return None
+    used = {y.get("media_id") for y in q if y is not x and y.get("media_id")}
+    cid = x.get("creation_id")
+    if cid:
+        st = call("GET", cid, fields="status_code").get("status_code")
+        if st != "PUBLISHED": return None      # 게시 안 됨: 새로 올린다
+        if x["type"] == "STORIES":
+            for r in call("GET", f"{IG}/stories", fields="id,timestamp").get("data", []):
+                if r["id"] not in used: return r["id"], r["timestamp"]
+            raise SystemExit("스토리는 게시됐는데 id를 못 찾음")
+    for _ in range(3):
+        try:
+            mid = recent_match(x, 72, used)
+            break
+        except (SystemExit, Exception):
+            time.sleep(60)
+    else:
+        raise SystemExit("최근 게시물 조회 실패")
+    if mid:
+        ts = call("GET", mid, fields="timestamp").get("timestamp")
+        return mid, ts
+    if cid: raise SystemExit("게시됐다는데 최근 게시물에서 못 찾음")
+    return None
 
 if __name__ == "__main__": main()
