@@ -114,9 +114,10 @@ def published_id(cid, item):
     for pause in (20, 60, 120, 180):
         time.sleep(pause)
         try:
-            st = call("GET", cid, fields="status_code").get("status_code")
-            if st in ("ERROR", "EXPIRED"): return None
+            # 403 뒤엔 실제로 게시됐는데도 컨테이너가 ERROR('Media upload has failed')로 나온다(2026-12-10 확인).
+            # 그래서 피드·릴스는 상태와 상관없이 최근 게시물에서 같은 캡션을 찾는다.
             if item["type"] == "STORIES":
+                st = call("GET", cid, fields="status_code").get("status_code")
                 if st != "PUBLISHED": continue
                 since = time.time() - 900               # 최근 15분 안에 올라간 스토리
                 for r in call("GET", f"{IG}/stories", fields="id,timestamp").get("data", []):
@@ -190,18 +191,17 @@ def main():
 
 def already(x, q):
     """이미 올라갔는데 기록이 없는 게시물이면 (id, 시각), 아니면 None. 확인 자체가 안 되면 예외.
-    1) 지난 실행이 남긴 컨테이너(creation_id)가 PUBLISHED면 확실히 게시됨 → 최근 게시물에서 찾는다.
-    2) 그 밖엔 최근 72시간 안 같은 종류·같은 캡션 머리(다른 예약에 기록된 id 제외). redo 항목은 확인 안 함."""
+    1) 스토리: 지난 실행이 남긴 컨테이너(creation_id)가 PUBLISHED면 게시됨 → 최근 스토리에서 찾는다.
+    2) 피드·릴스는 컨테이너 상태를 믿을 수 없어(403 뒤 ERROR인데 실제 게시) 항상 최근 72시간 안 같은 종류·같은 캡션 머리(다른 예약에 기록된 id 제외). redo 항목은 확인 안 함."""
     if x.get("redo"): return None
     used = {y.get("media_id") for y in q if y is not x and y.get("media_id")}
     cid = x.get("creation_id")
-    if cid:
+    if cid and x["type"] == "STORIES":         # 스토리는 캡션이 없어 컨테이너 상태로만 판단
         st = call("GET", cid, fields="status_code").get("status_code")
-        if st != "PUBLISHED": return None      # 게시 안 됨: 새로 올린다
-        if x["type"] == "STORIES":
-            for r in call("GET", f"{IG}/stories", fields="id,timestamp").get("data", []):
-                if r["id"] not in used: return r["id"], r["timestamp"]
-            raise SystemExit("스토리는 게시됐는데 id를 못 찾음")
+        if st != "PUBLISHED": return None
+        for r in call("GET", f"{IG}/stories", fields="id,timestamp").get("data", []):
+            if r["id"] not in used: return r["id"], r["timestamp"]
+        raise SystemExit("스토리는 게시됐는데 id를 못 찾음")
     for _ in range(3):
         try:
             mid = recent_match(x, 72, used)
@@ -213,7 +213,8 @@ def already(x, q):
     if mid:
         ts = call("GET", mid, fields="timestamp").get("timestamp")
         return mid, ts
-    if cid: raise SystemExit("게시됐다는데 최근 게시물에서 못 찾음")
+    if cid and len(with_site(x.get("caption") or "")[:40].strip()) < 10:   # 캡션으로 확인할 수 없는데 지난 시도가 있었음
+        raise SystemExit("지난 시도가 게시됐는지 확인할 수 없음(캡션 짧음)")
     return None
 
 if __name__ == "__main__": main()
