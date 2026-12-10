@@ -5,9 +5,13 @@ name: 인스타 자동 게시
 
 on:
   schedule:
-    - cron: '0 23 * * *'    # 한국 08:00 아침
-    - cron: '30 3 * * *'    # 한국 12:30 점심
-    - cron: '0 9 * * *'     # 한국 18:00 저녁
+    # 정각·30분은 GitHub가 붐벼 늦거나 빠지는 일이 많아 몇 분 앞당김. 몫마다 1시간 뒤 한 번 더(이미 올린 건 건너뜀)
+    - cron: '53 22 * * *'   # 한국 07:53 아침
+    - cron: '47 23 * * *'   # 한국 08:47 아침(다시)
+    - cron: '23 3 * * *'    # 한국 12:23 점심
+    - cron: '17 4 * * *'    # 한국 13:17 점심(다시)
+    - cron: '53 8 * * *'    # 한국 17:53 저녁
+    - cron: '47 9 * * *'    # 한국 18:47 저녁(다시)
   workflow_dispatch:
     inputs:
       slot:
@@ -43,9 +47,9 @@ jobs:
           IN_DATE: ${{ github.event.inputs.date }}
         run: |
           case "$SCHED" in
-            '0 23 * * *') SLOT=morning ;;
-            '30 3 * * *') SLOT=lunch ;;
-            '0 9 * * *')  SLOT=evening ;;
+            '53 22 * * *'|'47 23 * * *') SLOT=morning ;;
+            '23 3 * * *'|'17 4 * * *')   SLOT=lunch ;;
+            '53 8 * * *'|'47 9 * * *')   SLOT=evening ;;
             *)            SLOT="$IN_SLOT" ;;
           esac
           if ! [[ "$SLOT" =~ ^[a-z0-9_]+$ ]]; then echo "몫 이름이 이상함: $SLOT"; exit 1; fi
