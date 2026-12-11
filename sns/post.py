@@ -146,9 +146,12 @@ def main():
     today = now_kst.strftime("%Y-%m-%d")
     days = [today]
     if "--date" in args: days = [args[args.index("--date") + 1]]
-    elif "--catchup" in args:                 # 예약 실행: 어제 같은 몫이 빠졌으면 같이 올린다(실행 지연·실패 대비)
-        days = [(now_kst - datetime.timedelta(days=1)).strftime("%Y-%m-%d"), today]
     slot = args[args.index("--slot") + 1] if "--slot" in args else "morning"
+    if "--date" not in args and "--catchup" in args:   # 예약 실행: 어제 같은 몫이 빠졌으면 같이 올린다(실행 지연·실패 대비)
+        days = [(now_kst - datetime.timedelta(days=1)).strftime("%Y-%m-%d"), today]
+        # GitHub 예약이 몇 시간씩 늦게 돌면(12-12 점심 몫이 새벽 5시에 올라감) 오늘 몫은 제 시각이 지난 뒤에만 올린다
+        start = {"morning": (7, 45), "lunch": (12, 15), "evening": (17, 45)}.get(slot)
+        if start and (now_kst.hour, now_kst.minute) < start: days = days[:1]
     q = json.load(open(QF, encoding="utf-8"))
     todo = [x for x in q if x["date"] in days and x["status"] == "pending"
             and x.get("slot", "morning") == slot]

@@ -66,9 +66,11 @@ jobs:
         env:
           SLOT: ${{ steps.slot.outputs.slot }}
           DATE: ${{ steps.slot.outputs.date }}
+          EVENT: ${{ github.event_name }}
         run: |
           if [ -n "$DATE" ]; then python3 sns/post.py --slot "$SLOT" --date "$DATE"
-          else python3 sns/post.py --slot "$SLOT" --catchup; fi
+          elif [ "$EVENT" = "schedule" ]; then python3 sns/post.py --slot "$SLOT" --catchup
+          else python3 sns/post.py --slot "$SLOT"; fi   # 손 실행: 오늘 몫을 바로 올림
 
       - name: 기록(queue.json) 올리기
         if: always()
