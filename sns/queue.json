@@ -1789,25 +1789,37 @@
   "slot": "morning",
   "type": "REELS",
   "file": "w3/m12.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "서류 찾아간 기록, 어떻게 남기나요?\n방문 수령은 서명으로, 등기우편은 교부 기록으로 남깁니다.\n· 방문 수령: 서명을 받아 기록\n· 등기우편: 교부 내용을 기록\n· 받은 접수증·통지서도 사건에 기록\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
-  "thumb_ms": 14666
+  "thumb_ms": 14666,
+  "creation_id": "17964910806034647",
+  "media_id": "18052687763827542",
+  "permalink": "https://www.instagram.com/reel/Dg04boBBecV/",
+  "posted_at": "2026-12-11T23:13:28.098427+00:00"
  },
  {
   "date": "2026-12-12",
   "slot": "morning",
   "type": "IMAGE",
   "file": "w3/c_m12.jpg",
-  "status": "pending",
-  "caption": "서류 찾아간 기록, 어떻게 남기나요?\n방문 수령은 서명으로, 등기우편은 교부 기록으로 남깁니다.\n· 방문 수령: 서명을 받아 기록\n· 등기우편: 교부 내용을 기록\n· 받은 접수증·통지서도 사건에 기록\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화"
+  "status": "posted",
+  "caption": "서류 찾아간 기록, 어떻게 남기나요?\n방문 수령은 서명으로, 등기우편은 교부 기록으로 남깁니다.\n· 방문 수령: 서명을 받아 기록\n· 등기우편: 교부 내용을 기록\n· 받은 접수증·통지서도 사건에 기록\n화면·자료는 가상 예시입니다.\n\n#렉스노트 #법무사 #법무사사무소 #사무장 #등기 #업무자동화",
+  "creation_id": "17964911034034647",
+  "media_id": "18137771371775938",
+  "permalink": "https://www.instagram.com/p/Dg04nK1mJKu/",
+  "posted_at": "2026-12-11T23:14:57.776244+00:00"
  },
  {
   "date": "2026-12-12",
   "slot": "morning",
   "type": "STORIES",
   "file": "story/w3_m12.jpg",
-  "status": "pending",
-  "caption": ""
+  "status": "posted",
+  "caption": "",
+  "creation_id": "17964911361034647",
+  "media_id": "18045073361895270",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4050111690662509135",
+  "posted_at": "2026-12-11T23:16:16.983867+00:00"
  },
  {
   "date": "2026-12-12",
