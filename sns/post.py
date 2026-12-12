@@ -164,7 +164,7 @@ def main():
     failed = []
     for n, x in enumerate(todo):
         if "--dry" in args: print("올릴 예정:", x["date"], x["type"], ", ".join(x.get("files") or [x["file"]])); continue
-        if n: time.sleep(60)                   # 연달아 올리면 인스타그램이 스팸으로 보고 막는다: 1분 간격
+        if n: time.sleep(150)                  # 연달아 올리면 인스타그램이 스팸으로 보고 막는다: 2분 30초 간격(403 code 4 완화)
         try:
             dup = already(x, q)                # 지난 실행이 게시는 하고 기록을 못 했으면 또 올리지 않고 기록만
         except (SystemExit, Exception) as e:   # 확인을 못 하면 올리지 않는다(중복 게시 방지). 다음 실행이 다시 본다
