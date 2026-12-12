@@ -3283,5 +3283,20 @@
   "file": "story/b2b_57.jpg",
   "status": "pending",
   "caption": ""
+ },
+ {
+  "date": "2026-12-12",
+  "slot": "lexmemo",
+  "type": "CAROUSEL",
+  "file": "lexmemo/carousel9_01.jpg",
+  "files": [
+   "lexmemo/carousel9_01.jpg",
+   "lexmemo/carousel9_02.jpg",
+   "lexmemo/carousel9_03.jpg",
+   "lexmemo/carousel9_04.jpg",
+   "lexmemo/carousel9_05.jpg"
+  ],
+  "caption": "전화 메모를 포스트잇처럼, 동료 PC 화면에 바로.\n전화하신 분·연락처·'전화바랍니다' 같은 칸을 눌러 채우면 끝 →\n· 받는 즉시 '딩-동' 소리와 함께 화면 맨 위에\n· 보내는 창과 받는 창이 같은 모양이라 한눈에\n· 읽고 '확인'을 누르면 보낸 사람에게 '확인함'\n· 꺼진 PC에 보낸 메모는 켜는 순간 저절로 전달\n· 보낸 메모·받은 메모 목록(1년 보관)\n· 받을 때마다 다른 색, 새 판은 자동 업데이트\n서버 없이 같은 사무실 PC끼리, Windows 10·11용 실행 파일 하나로 사용 키 없이 씁니다.\n화면·이름·번호는 가상 예시입니다.\n\n▶ 렉스메모 내려받기: lexnote.co.kr → 내려받기\n프로필 링크를 누르면 홈페이지로 바로 갑니다.\n\n#렉스메모 #렉스노트 #전화메모 #포스트잇 #법무사 #법무사사무소 #사무장 #업무자동화",
+  "status": "pending"
  }
 ]
