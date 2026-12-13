@@ -84,7 +84,12 @@ def publish(item, keep=None):
     wait(cid)
     if keep: keep(cid)                        # 게시 요청 전에 컨테이너 id를 기록: 응답을 못 받아도 다음 실행이 정확히 확인
     try:
-        mid = call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
+        if item["type"] == "STORIES":
+            box = [cid]                        # 새 컨테이너로 바뀌면 바깥 확인(published_id)도 그것을 보게
+            try: mid = story_publish(box, url, keep)
+            finally: cid = box[0]
+        else:
+            mid = call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
     except (SystemExit, Exception) as e:      # HTTP 오류뿐 아니라 응답 시간 초과 때도 실제 게시 여부 확인
         # 인스타그램이 '행동 차단(403, code 4)'을 돌려주면서도 실제로는 게시하는 일이 있다(2026-12-01~02 확인).
         # 실패로 두면 다음 실행이 같은 글을 또 올리므로, 컨테이너가 실제 게시됐는지 확인한다.
@@ -94,6 +99,28 @@ def publish(item, keep=None):
     try: info = call("GET", mid, fields="permalink,timestamp")
     except (SystemExit, Exception) as e: print("주소 조회 실패(게시는 됨):", e); info = {}   # 게시된 건은 반드시 기록되게
     return mid, info.get("permalink")
+
+NOT_READY = "2207006"     # '미디어를 찾을 수 없음'(2026-12-12 hf_08 스토리, 다음 실행의 새 컨테이너로는 게시됨)
+
+def story_publish(box, url, keep=None):
+    """스토리 게시. 2207006이면 30초 뒤 같은 컨테이너로 한 번 더, 그래도 안 되면 새 컨테이너를 만들어 한 번.
+    기다린 사이 컨테이너가 PUBLISHED면 다시 요청하지 않는다(바깥의 published_id 가 id를 찾음). box[0] = 지금 컨테이너."""
+    cid = box[0]
+    for step in ("same", "new", None):
+        try:
+            return call("POST", f"{IG}/media_publish", creation_id=cid)["id"]
+        except SystemExit as e:
+            if NOT_READY not in str(e) or step is None: raise
+            print("게시 준비 안 됨(2207006):", cid, "→", "30초 뒤 다시" if step == "same" else "새 컨테이너로 다시")
+            time.sleep(30)
+            if call("GET", cid, fields="status_code").get("status_code") == "PUBLISHED": raise
+            if step == "new":
+                old = cid
+                cid = box[0] = call("POST", f"{IG}/media", media_type="STORIES", image_url=url)["id"]
+                wait(cid)
+                if call("GET", old, fields="status_code").get("status_code") == "PUBLISHED":
+                    box[0] = old; raise e       # 그사이 옛 것이 늦게 올라감 → 새 것은 게시하지 않음(중복 방지)
+                if keep: keep(cid)
 
 def recent_match(item, hours, used=()):
     """최근 hours시간 안에 같은 종류·같은 캡션 머리로 올라간 게시물 id. 없으면 None(스토리는 캡션이 없어 확인 못 함)."""
