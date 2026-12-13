@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """렉스노트 인스타그램 자동 게시. queue.json에서 오늘(한국 시각) 몫을 찾아 올린다.
 종류: REELS, STORIES, IMAGE(한 장), CAROUSEL(넘겨 보는 여러 장: "files"에 2~10장, "file"은 첫 장).
-사용: python3 sns/post.py [--date YYYY-MM-DD] [--slot morning|evening] [--dry] [--check] [--redo]
-오전 몫은 slot 없음 또는 "morning", 저녁 몫(생활 법률상식)은 slot "evening".
+사용: python3 sns/post.py [--date YYYY-MM-DD] [--slot morning|late_morning|afternoon|evening|night] [--dry] [--check] [--redo]
+몫은 하루 다섯 번(2026-12-13 대표님 결정): morning 08:00 · late_morning 11:00 · afternoon 14:00 · evening 17:00 · night 20:30(KST).
+slot을 주지 않으면 "morning".
 토큰: 환경 변수 INSTAGRAM_ACCESS_TOKEN (시스템 사용자 토큰, 만료 없음)
 페이스북: 올리지 않는다(사용자 2026-11-22 결정). --fb 를 줄 때만 페이지에도 올린다.
 사진·영상은 GitHub Pages 공개 주소에서 인스타그램이 가져간다(먼저 push 되어 있어야 함)."""
@@ -150,7 +151,7 @@ def main():
     if "--date" not in args and "--catchup" in args:   # 예약 실행: 어제 같은 몫이 빠졌으면 같이 올린다(실행 지연·실패 대비)
         days = [(now_kst - datetime.timedelta(days=1)).strftime("%Y-%m-%d"), today]
         # GitHub 예약이 몇 시간씩 늦게 돌면(12-12 점심 몫이 새벽 5시에 올라감) 오늘 몫은 제 시각이 지난 뒤에만 올린다
-        start = {"morning": (7, 45), "lunch": (12, 15), "evening": (17, 45)}.get(slot)
+        start = {"morning": (7, 45), "late_morning": (10, 45), "afternoon": (13, 45), "evening": (16, 45), "night": (20, 15)}.get(slot)
         if start and (now_kst.hour, now_kst.minute) < start: days = days[:1]
     q = json.load(open(QF, encoding="utf-8"))
     todo = [x for x in q if x["date"] in days and x["status"] == "pending"
