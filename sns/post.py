@@ -23,17 +23,28 @@ def with_site(caption):
     if i < 0: return caption.rstrip() + "\n\n" + SITE
     return caption[:i] + "\n\n" + SITE + caption[i:]
 
+RETRY_PAUSES = (45, 90, 180, 300, 300)   # 인스타 내부 오류(500) 때 다시 해 보는 간격. 다 합쳐 15분 남짓
+
 def call(method, path, **params):
     tok = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip().strip('"').strip("'")
     data = urllib.parse.urlencode(params).encode()
     url = f"{API}/{path}"
     if method == "GET":
         url += "?" + data.decode(); data = None
-    req = urllib.request.Request(url, data=data, method=method, headers={"Authorization": f"Bearer {tok}"})
-    try:
-        with urllib.request.urlopen(req, timeout=120) as r: return json.load(r)
-    except urllib.error.HTTPError as e:
-        raise SystemExit(f"API 오류 {e.code}: {e.read().decode()[:500]}")
+    # 컨테이너 만들기(POST .../media)는 다시 불러도 컨테이너가 하나 더 생길 뿐이라 안전하다 → 500이면 잠시 뒤 다시 해 본다.
+    # 게시(media_publish)는 다시 부르면 중복 게시 위험이 있어 여기서 재시도하지 않는다(publish()가 실제 게시 여부를 따로 확인).
+    retry_ok = method == "POST" and path.endswith("/media")
+    for n in range(len(RETRY_PAUSES) + 1):
+        req = urllib.request.Request(url, data=data, method=method, headers={"Authorization": f"Bearer {tok}"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r: return json.load(r)
+        except urllib.error.HTTPError as e:
+            body = e.read().decode()[:500]
+            if retry_ok and e.code >= 500 and n < len(RETRY_PAUSES):
+                pause = RETRY_PAUSES[n]
+                print(f"인스타 내부 오류 {e.code}, {pause}초 뒤 다시 시도: {body[:120]}", flush=True)
+                time.sleep(pause); continue
+            raise SystemExit(f"API 오류 {e.code}: {body}")
 
 def fb_page():
     """시스템 사용자에게 연결된 페이스북 페이지(id, 페이지 토큰). 없으면 None."""
