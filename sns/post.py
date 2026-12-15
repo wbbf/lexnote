@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """렉스노트 인스타그램 자동 게시. queue.json에서 오늘(한국 시각) 몫을 찾아 올린다.
 종류: REELS, STORIES, IMAGE(한 장), CAROUSEL(넘겨 보는 여러 장: "files"에 2~10장, "file"은 첫 장).
-사용: python3 sns/post.py [--date YYYY-MM-DD] [--slot morning|late_morning|afternoon|evening|night] [--dry] [--check] [--redo]
-몫은 하루 다섯 번(2026-12-13 대표님 결정): morning 08:00 · late_morning 11:00 · afternoon 14:00 · evening 17:00 · night 20:30(KST).
-slot을 주지 않으면 "morning".
+사용: python3 sns/post.py [--date YYYY-MM-DD] [--slot morning|evening] [--dry] [--check] [--redo]
+몫은 하루 두 번(2026-12-16 대표님 결정): morning 08:00 · evening 18:00(KST). 몫마다 피드/릴스(또는 캐러셀) 1 + 스토리 1.
+slot을 주지 않으면 "morning". 예약이 없는 몫(예: 옛 lunch)은 아무것도 올리지 않고 정상 종료한다.
 토큰: 환경 변수 INSTAGRAM_ACCESS_TOKEN (시스템 사용자 토큰, 만료 없음)
 페이스북: 올리지 않는다(사용자 2026-11-22 결정). --fb 를 줄 때만 페이지에도 올린다.
 사진·영상은 GitHub Pages 공개 주소에서 인스타그램이 가져간다(먼저 push 되어 있어야 함)."""
@@ -85,7 +85,7 @@ def publish(item, keep=None):
             wait(k); kids.append(k)
         c = call("POST", f"{IG}/media", media_type="CAROUSEL", children=",".join(kids), caption=with_site(item["caption"]))
     elif item["type"] == "REELS":
-        c = call("POST", f"{IG}/media", media_type="REELS", video_url=url, caption=with_site(item["caption"]), share_to_feed="true" if item.get("feed") else "false",
+        c = call("POST", f"{IG}/media", media_type="REELS", video_url=url, caption=with_site(item["caption"]), share_to_feed="true" if item.get("feed", True) else "false",
                  thumb_offset=str(item.get("thumb_ms", 10000)))   # 표지: 내용이 다 나온 10초 지점
     elif item["type"] == "STORIES":            # 스토리: 세로 이미지 한 장(글 없음)
         c = call("POST", f"{IG}/media", media_type="STORIES", image_url=url)
