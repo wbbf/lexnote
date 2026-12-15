@@ -2702,18 +2702,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f09.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "같은 위임인이 두 번째 사건을 맡기면, 주소와 연락처를 또 적고 계시죠.\n\n렉스노트는 사건목록·사건부·임기관리에서 만난 의뢰인이 거래처로 모입니다. 사업자등록증을 읽으면 상호·대표자·사업자등록번호·주소가 채워지고, 다음 사건에서는 이름만 넣으면 인적사항이 따라옵니다.\n\n· 사건에서 만난 의뢰인이 거래처로 자동 정리\n· 사업자등록증을 읽어 상호·대표자·번호·주소 채움\n· 사건마다 담당자와 연락처를 따로 관리\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n다음에 위임인 등록할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #거래처관리 #의뢰인 #사업자등록증 #인적사항 #사건관리 #법무사프로그램 #사건관리프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #사무실자동화 #고객관리 #법무사커뮤니티",
   "date": "2026-12-16",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17966077026034647",
+  "media_id": "18198525658409131",
+  "permalink": "https://www.instagram.com/p/Dg_KV4PCXvI/",
+  "posted_at": "2026-12-15T23:02:19.014630+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_14.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-16",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17966077485034647",
+  "media_id": "17874278781694180",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4053005183243380199",
+  "posted_at": "2026-12-15T23:04:56.418139+00:00"
  },
  {
   "type": "CAROUSEL",
