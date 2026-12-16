@@ -2763,18 +2763,26 @@
    "tip/c02_03.jpg",
    "tip/c02_04.jpg"
   ],
-  "status": "pending",
+  "status": "posted",
   "caption": "사건을 받고 나서 \"그 사건 어디까지 갔죠\"를 파일에서 찾는 일, 접수할 때 다섯 칸만 채우면 줄어듭니다.\n\n렉스노트 사건목록은 사건마다 위임인·상대방·사건번호·진행 단계·담당자를 한 줄에 세우고, 기일통지서를 받으면 기일을 등록해 7일 전·전날·당일에 알려 줍니다.\n\n· 접수증 PDF를 놓으면 사건번호·접수일이 읽혀 등록\n· 기일은 7일 전·전날·당일 알림\n· 진행을 '접수'로 바꾸면 사건부에 함께\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n저장해 두고 접수 자리에서 하나씩 확인하세요. 사무소에서 자주 빠뜨리는 칸이 있으면 댓글로 알려 주세요.\n\n#법무사 #법무사사무소 #법무사사무원 #사건관리 #사건목록 #기일관리 #접수증 #진행단계 #사건관리프로그램 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #사무실자동화",
   "date": "2026-12-17",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17966380068034647",
+  "media_id": "18120365936464562",
+  "permalink": "https://www.instagram.com/p/DhBvfFYgDcI/",
+  "posted_at": "2026-12-16T23:05:20.851696+00:00"
  },
  {
   "type": "STORIES",
   "file": "tip/story_c02.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-17",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17966380638034647",
+  "media_id": "17917409826480658",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4053731482782505308",
+  "posted_at": "2026-12-16T23:07:59.392121+00:00"
  },
  {
   "type": "CAROUSEL",
