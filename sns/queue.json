@@ -2869,18 +2869,26 @@
  {
   "type": "REELS",
   "file": "b2b/r06.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "등기 서류를 만들 때마다 서식을 열고, 회사 이름과 임원 이름을 다시 적습니다.\n\n렉스노트 등기 서류는 안건을 고르면 신청서·의사록·위임장을 서식 원본에 채워 한글(hwpx) 파일로 만들어 줍니다. 만든 파일은 한글에서 열어 그대로 고칠 수 있습니다.\n\n· 안건 선택 → 서식에 값이 채워진 한글 파일\n· 신청서·의사록·위임장을 한 번에\n· 만든 파일은 한글 프로그램에서 수정\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n한글 프로그램이 설치되어 있어야 hwpx 파일을 열 수 있습니다.\n\n서류 만들 때 다시 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #등기서류 #등기신청서 #의사록 #위임장 #한글파일 #hwpx #법인등기 #등기업무 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #서식",
   "date": "2026-12-19",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17966934057034647",
+  "media_id": "18065956439549117",
+  "permalink": "https://www.instagram.com/reel/DhG4o17B_dG/",
+  "posted_at": "2026-12-18T23:01:43.357855+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_16.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-19",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17966934564034647",
+  "media_id": "18655657441032997",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4055179212767515599",
+  "posted_at": "2026-12-18T23:04:32.418741+00:00"
  },
  {
   "type": "IMAGE",
