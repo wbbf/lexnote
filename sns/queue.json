@@ -2917,18 +2917,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f12.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "임원 임기 만료 안내는 귀찮은 일이 아니라 다음 사건의 입구입니다.\n\n만료가 가까운 법인에 안내 메일과 안내문을 보내고, 그 법인이 등기를 맡기면 신청서·의사록·위임장을 서식에 채워 한글 파일로 만들 수 있습니다. 안내에서 서류까지 한 흐름으로 이어지면, 안내를 보내는 일이 영업이 됩니다.\n\n· 만료 가까운 순으로 안내 대상 정리\n· 안내 메일·안내문 한꺼번에 준비\n· 의뢰가 오면 등기 서류 작성으로 연결\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n이번 달 연락할 법인 정할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #법인등기 #법인임원 #임원임기 #법인등기사항증명서 #임기만료 #안내문 #거래처관리 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #기업법무 #사무실자동화",
   "date": "2026-12-20",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17967249303034647",
+  "media_id": "18106048847670804",
+  "permalink": "https://www.instagram.com/p/DhJdevrnDp4/",
+  "posted_at": "2026-12-19T23:01:50.253420+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_18.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-20",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17967249843034647",
+  "media_id": "18101762615541418",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4055904045131126974",
+  "posted_at": "2026-12-19T23:04:29.620368+00:00"
  },
  {
   "type": "REELS",
