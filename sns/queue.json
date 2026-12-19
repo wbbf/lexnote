@@ -2893,18 +2893,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f11.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "프로그램이 만들어 준 서류가 못 고치면 결국 다시 만들어야 합니다.\n\n렉스노트가 만드는 등기 서류는 한글(hwpx) 파일입니다. 서식 원본에 값이 채워진 채로 나오고, 한글에서 열어 문구를 고치거나 빠진 칸을 채울 수 있습니다.\n\n· 신청서·의사록·위임장을 서식 그대로\n· 한글에서 열어 수정·인쇄\n· 사건에 넣어 두면 나중에 다시 찾기 쉽습니다\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n서식 모양이 사무소마다 달라 손보시는 부분이 있으면, 그 부분을 알려 주세요.\n\n서식 손볼 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #등기서류 #등기신청서 #의사록 #위임장 #한글파일 #hwpx #법인등기 #등기업무 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #서식",
   "date": "2026-12-19",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17967063189034647",
+  "media_id": "18614777683067049",
+  "permalink": "https://www.instagram.com/p/DhH9RVcDfvw/",
+  "posted_at": "2026-12-19T09:01:17.095706+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_17.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-19",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17967064365034647",
+  "media_id": "18098870354185630",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4055480981280064328",
+  "posted_at": "2026-12-19T09:04:05.929915+00:00"
  },
  {
   "type": "IMAGE",
