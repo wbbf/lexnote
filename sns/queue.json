@@ -2965,19 +2965,27 @@
  {
   "type": "REELS",
   "file": "b2b/r08.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "세금계산서 한 장 때문에 홈택스를 다시 열고 로그인하신 적 있으시죠.\n\n렉스노트는 바로빌과 연계해 사건 화면에서 전자세금계산서를 발급합니다. 발급 단가는 전자세금계산서 1건 100원, 현금영수증 1건 10원이고 부가세는 별도입니다(2026년 11월 확인, 바로빌 정책에 따라 바뀔 수 있습니다). 구독료와 별도로 충전해 쓰시면 됩니다.\n\n· 사건 화면에서 바로 발급\n· 전자세금계산서 1건 100원 · 현금영수증 1건 10원\n· 연계 가입코드 LEXNOTEKR\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n발급 단가 확인할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #세금계산서 #전자세금계산서 #현금영수증 #바로빌 #사건관리프로그램 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #정산",
   "thumb_ms": 9000,
   "date": "2026-12-21",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17967571965034647",
+  "media_id": "18136477081696135",
+  "permalink": "https://www.instagram.com/reel/DhMCRLCOvlT/",
+  "posted_at": "2026-12-20T23:02:06.446693+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_20.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-21",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17967572418034647",
+  "media_id": "18108503873637542",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4056628956161267442",
+  "posted_at": "2026-12-20T23:04:45.658717+00:00"
  },
  {
   "type": "IMAGE",
