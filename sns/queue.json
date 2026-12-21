@@ -3635,5 +3635,35 @@
   "media_id": "18000799439841349",
   "permalink": "https://www.instagram.com/stories/lex_note_/4054034909194200313",
   "posted_at": "2026-12-17T09:10:51.662958+00:00"
+ },
+ {
+  "type": "CAROUSEL",
+  "file": "update/preview-20261223/c00.jpg",
+  "files": [
+   "update/preview-20261223/c00.jpg",
+   "update/preview-20261223/c01.jpg",
+   "update/preview-20261223/c02.jpg",
+   "update/preview-20261223/c03.jpg",
+   "update/preview-20261223/c04.jpg",
+   "update/preview-20261223/c05.jpg",
+   "update/preview-20261223/c06.jpg",
+   "update/preview-20261223/c07.jpg"
+  ],
+  "status": "pending",
+  "caption": "렉스노트 수요일 업데이트 예고입니다.\n\n12월 23일(수) 오전에 새 판이 나옵니다.\n\n계산이 달라지는 항목이 있습니다. 진행 중인 견적은 새 판에서 한 번 더 확인해 주세요.\n\n바뀌는 점\n· 상속 상가 건물분 채권 바로잡기\n· 소송비용액확정 인지액 900원으로\n· 등록 정보가 없어도 보기 전용으로\n· 휴대폰 상속 견적 보수 100%\n· 상가·오피스텔 시가표준액 건물·토지 따로\n· 지급명령 확정일자가 기일로 자동 표시\n· 할인하면 '할인된 보수' 줄이 함께 보임\n\n렉스노트를 켤 때와 쓰는 동안 새 판을 확인해 알려 드리고, 프로그램을 닫을 때 설치할 수 있습니다.\n\n새 기능을 먼저 써 보고 싶으시면 저장해 두세요.\n\n#렉스노트 #업데이트 #법무사 #법무사사무소 #법무사사무원 #법무사프로그램 #사건관리프로그램 #등기 #비용산출 #업무자동화",
+  "date": "2026-12-21",
+  "slot": "update",
+  "kind": "update_preview",
+  "version": "preview-20261223"
+ },
+ {
+  "type": "STORIES",
+  "file": "update/preview-20261223/story.jpg",
+  "status": "pending",
+  "caption": "",
+  "date": "2026-12-21",
+  "slot": "update",
+  "kind": "update_preview",
+  "version": "preview-20261223"
  }
 ]
