@@ -3086,19 +3086,27 @@
  {
   "type": "REELS",
   "file": "b2b/r09.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "사건을 받을 때마다 사건목록에 한 줄 만들고, 위임인 적고, 사건번호 적고, 접수증은 따로 스캔해 두고.\n\n렉스노트에서는 접수증 PDF를 사건 화면에 놓으면 위임인·사건번호·접수일이 읽혀 사건으로 등록됩니다. 사건을 등록하면 사건목록·사건부·거래처가 함께 이어집니다.\n\n· 접수증 PDF로 사건 등록\n· 위임인은 한 번만 적습니다\n· 사건을 등록하면 사건부까지 이어집니다\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n접수증을 폴더에 쌓아 두는 일부터 줄여 보세요.\n\n접수 자리에서 순서대로 해 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #사건관리 #사건목록 #기일관리 #진행단계 #담당자 #사건관리프로그램 #법무사프로그램 #접수증 #사건등록 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #사무실자동화",
   "thumb_ms": 5000,
   "date": "2026-12-23",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17968325913034647",
+  "media_id": "18170035210497950",
+  "permalink": "https://www.instagram.com/reel/DhSQfv5xul8/",
+  "posted_at": "2026-12-23T09:01:53.993217+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_25.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-23",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17968326285034647",
+  "media_id": "18342223537302511",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4058380396387702781",
+  "posted_at": "2026-12-23T09:04:43.275808+00:00"
  },
  {
   "type": "IMAGE",
