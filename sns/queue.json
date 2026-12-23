@@ -3123,11 +3123,14 @@
  {
   "type": "STORIES",
   "file": "story/b2b_26.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-24",
   "slot": "morning",
-  "creation_id": "17968508904034647"
+  "creation_id": "17968509735034647",
+  "media_id": "18354898156281318",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4058806567268082475",
+  "posted_at": "2026-12-23T23:11:26.176420+00:00"
  },
  {
   "type": "IMAGE",
