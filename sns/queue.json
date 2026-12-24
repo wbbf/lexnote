@@ -3159,18 +3159,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f19.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "사무실에서 화면을 돌려 보여 줄 때, 주민등록번호가 그대로 보이면 곤란합니다.\n\n렉스노트는 주민번호·전화번호·계좌번호를 PC에서 자동으로 가립니다. 가리는 일이 사무소 PC에서 이루어지니, 원문이 밖으로 나가는 일이 없습니다.\n\n주소나 건축물대장 같은 공개 자료를 조회할 때도 주민등록번호 같은 개인정보는 보내지 않습니다. 조회에 필요한 값만 보냅니다.\n\n· 주민번호·전화·계좌 자동 마스킹\n· 마스킹은 PC에서\n· 공개 자료 조회에 개인정보 미전송\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n프로그램 고를 때 확인 목록으로 쓰시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #개인정보보호 #데이터보안 #마스킹 #약관 #환불 #서비스종료 #사건관리프로그램 #법무사프로그램 #정보보안 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #신뢰",
   "date": "2026-12-25",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17968741749034647",
+  "media_id": "18115374845246982",
+  "permalink": "https://www.instagram.com/p/DhWVxBdjbBS/",
+  "posted_at": "2026-12-24T23:04:28.838801+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_28.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-25",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17968741995034647",
+  "media_id": "18236992876331196",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4059529252390674414",
+  "posted_at": "2026-12-24T23:07:15.627857+00:00"
  },
  {
   "type": "IMAGE",
