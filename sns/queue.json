@@ -3207,18 +3207,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f21.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "사건 자료를 어디에 두는지가 프로그램을 고르는 기준이 되기도 합니다.\n\n렉스노트에서 사건 자료는 처음부터 사무소 PC(와 NAS)에 저장됩니다. PC끼리 맞추는 것은 사무소 정보·사건목록·사건부·거래처·임기관리이고, 그 값은 PC에서 잠가 보내고 서버가 다시 잠가 맡습니다. 렉스노트는 그 자료를 열어 보지 않습니다.\n\n· 사건 자료는 사무소 PC에\n· 맞추는 값은 암호화해서\n· 서버는 열람하지 않음\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n도입 검토할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #개인정보보호 #데이터보안 #마스킹 #약관 #환불 #서비스종료 #사건관리프로그램 #법무사프로그램 #정보보안 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #신뢰",
   "date": "2026-12-26",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17968993296034647",
+  "media_id": "17955033747369577",
+  "permalink": "https://www.instagram.com/p/DhY6MagEY0P/",
+  "posted_at": "2026-12-25T23:01:17.823411+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_30.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-26",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17968993563034647",
+  "media_id": "18116008259626652",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4060252426032233401",
+  "posted_at": "2026-12-25T23:04:05.199581+00:00"
  },
  {
   "type": "REELS",
