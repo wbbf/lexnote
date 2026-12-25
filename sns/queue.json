@@ -3183,18 +3183,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f20.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "주소를 조회한다고 주민등록번호까지 보낼 이유는 없습니다.\n\n렉스노트는 주소·건축물대장 같은 공개 자료를 조회할 때 주민등록번호 같은 개인정보를 보내지 않습니다. 조회에 필요한 값만 보냅니다. 전자세금계산서 발급처럼 기관을 거치는 기능도 그때 필요한 값만 씁니다.\n\n법령 AI에 질문하실 때는 답변을 만드는 동안에만 서버와 Anthropic(미국)으로 전송되고, 저장하지 않습니다. 사건 자료와는 별개로 동작합니다.\n\n· 공개 자료 조회에 개인정보 미전송\n· 기관 연계는 필요한 값만\n· 법령 AI 질문은 답변 생성 시에만 전송, 미저장\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n보안 항목 비교할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #개인정보보호 #데이터보안 #마스킹 #약관 #환불 #서비스종료 #사건관리프로그램 #법무사프로그램 #정보보안 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #신뢰",
   "date": "2026-12-25",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17968847460034647",
+  "media_id": "17898266682619320",
+  "permalink": "https://www.instagram.com/p/DhXaHpvj7PS/",
+  "posted_at": "2026-12-25T09:01:36.911032+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_29.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-25",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17968848252034647",
+  "media_id": "18115732508108649",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4059829801384212044",
+  "posted_at": "2026-12-25T09:04:15.659589+00:00"
  },
  {
   "type": "IMAGE",
