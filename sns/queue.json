@@ -3256,18 +3256,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f22.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "임기 만료일이 적혀 있어도, 오늘이 그날에서 며칠 남았는지는 따로 세어 봐야 합니다.\n\n렉스노트 임원 임기관리는 만료까지 남은 날짜를 함께 보여 줍니다. 검색과 등록부, 만료 임원, 담당자별로 걸러 볼 수 있어서 \"이번 달에 연락할 법인\"이 바로 나옵니다.\n\n· 만료까지 남은 날짜 표시\n· 법인별 임원 목록\n· 담당자별로 모아 보기\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n이번 달 안내 대상 정할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #법인등기 #법인임원 #임원임기 #법인등기사항증명서 #임기만료 #안내문 #거래처관리 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #기업법무 #사무실자동화",
   "date": "2026-12-27",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17969213730034647",
+  "media_id": "17993877633120720",
+  "permalink": "https://www.instagram.com/p/DhbfHGNjaYU/",
+  "posted_at": "2026-12-26T23:02:20.968964+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_32.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-27",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17969214177034647",
+  "media_id": "18154355086592135",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4060977732518744376",
+  "posted_at": "2026-12-26T23:05:07.981933+00:00"
  },
  {
   "type": "IMAGE",
