@@ -3231,19 +3231,27 @@
  {
   "type": "REELS",
   "file": "b2b/r10.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "법인 임원 임기를 관리하려고 법인마다 등기부를 열어 보고, 임원 이름과 취임일을 옮겨 적고 계시죠.\n\n렉스노트에서는 법인등기사항증명서 PDF를 놓으면 임원과 임기 만료일이 계산되어 등록됩니다. 임기가 몇 년인지, 연장되었는지에 따라 만료일이 달라지는 것도 프로그램이 계산합니다.\n\n· 법인등기사항증명서 PDF 그대로\n· 임원·직위·취임일·만료일 등록\n· 만료 가까운 순으로 정렬\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n법인 거래처 세 곳만 넣어 보셔도, 이 화면이 왜 필요한지 아실 겁니다.\n\n법인 등록할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #법인등기 #법인임원 #임원임기 #법인등기사항증명서 #임기만료 #안내문 #거래처관리 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #기업법무 #사무실자동화",
   "thumb_ms": 4000,
   "date": "2026-12-26",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17969083452034647",
+  "media_id": "18085573706710396",
+  "permalink": "https://www.instagram.com/reel/DhZ_7Bqh3NF/",
+  "posted_at": "2026-12-26T09:10:57.821393+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_31.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-26",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17969083689034647",
+  "media_id": "17921513724556143",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4060559282798969020",
+  "posted_at": "2026-12-26T09:13:45.470469+00:00"
  },
  {
   "type": "IMAGE",
