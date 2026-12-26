@@ -2,7 +2,7 @@
 """인터넷등기소 자동입력 '업데이트 준비 중' 예고 카드(2026-12-26 대표님 요청).
 
 새 판 소식 카드(news_post.py)와 같은 꼴로 그린다. 큐에는 얹지 않는다 — 대표님 확인 뒤 --queue 로 얹는다.
-사용: python3 sns/update/coming_iros.py            → sns/update/coming-iros/ 에 c00~c05·story·thumb
+사용: python3 sns/update/coming_iros.py            → sns/update/coming-iros/ 에 c00~c05·story
       python3 sns/update/coming_iros.py --queue YYYY-MM-DD  → queue.json 에 slot=update 2건(pending)
 공개 날짜가 정해지지 않았으므로 날짜·'지금 쓸 수 있음' 표현을 넣지 않는다.
 """
