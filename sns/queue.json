@@ -3304,18 +3304,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f24.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "프로그램을 바꿀 때 제일 무서운 건 한번 결제하면 돌이킬 수 없는 일입니다.\n\n렉스노트는 결제일부터 7일 안에, 사용 키를 등록하지 않았다면 전액 환불해 드립니다. 해지하시면 그 달이 끝날 때까지 쓰시고, 위약금은 없습니다.\n\n30일 무료 체험은 카드 등록 없이 시작하고, 체험이 끝나도 자동 결제가 없습니다. 먼저 써 보고 정하시면 됩니다.\n\n· 7일 내·사용 키 등록 전 전액 환불\n· 해지 시 그 달 끝까지 사용, 위약금 없음\n· 카드 등록 없는 30일 체험\n\n결제 전에 한 번 확인하시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #개인정보보호 #데이터보안 #마스킹 #약관 #환불 #서비스종료 #사건관리프로그램 #법무사프로그램 #정보보안 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #신뢰",
   "date": "2026-12-28",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17969441721034647",
+  "media_id": "17940482652167442",
+  "permalink": "https://www.instagram.com/p/DheD1cCFkS1/",
+  "posted_at": "2026-12-27T23:01:44.773369+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_34.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-28",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17969441976034647",
+  "media_id": "18255692863311102",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4061702204901134736",
+  "posted_at": "2026-12-27T23:04:32.826596+00:00"
  },
  {
   "type": "IMAGE",
