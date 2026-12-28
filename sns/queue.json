@@ -3821,5 +3821,33 @@
   "media_id": "18083051963763749",
   "permalink": "https://www.instagram.com/stories/lex_note_/4060348865303101628",
   "posted_at": "2026-12-26T02:15:40.768371+00:00"
+ },
+ {
+  "type": "CAROUSEL",
+  "file": "update/preview-20261230/c00.jpg",
+  "files": [
+   "update/preview-20261230/c00.jpg",
+   "update/preview-20261230/c01.jpg",
+   "update/preview-20261230/c02.jpg",
+   "update/preview-20261230/c03.jpg",
+   "update/preview-20261230/c04.jpg",
+   "update/preview-20261230/c05.jpg"
+  ],
+  "status": "pending",
+  "caption": "렉스노트 수요일 업데이트 예고입니다.\n\n12월 30일(수) 오전에 새 판이 나옵니다.\n\n바뀌는 점\n· 지점 목록에 지금 지점만\n· 법원 서류가 들어오면 '진행'으로\n· 준비 서류 안내에 재산분할(이혼)\n· 결제·연장하면 보기 전용 바로 풀림\n\n렉스노트를 켤 때와 쓰는 동안 새 판을 확인해 알려 드리고, 프로그램을 닫을 때 설치할 수 있습니다.\n\n새 기능을 먼저 써 보고 싶으시면 저장해 두세요.\n\n#렉스노트 #업데이트 #법무사 #법무사사무소 #법무사사무원 #법무사프로그램 #사건관리프로그램 #등기 #비용산출 #업무자동화",
+  "date": "2026-12-28",
+  "slot": "update",
+  "kind": "update_preview",
+  "version": "preview-20261230"
+ },
+ {
+  "type": "STORIES",
+  "file": "update/preview-20261230/story.jpg",
+  "status": "pending",
+  "caption": "",
+  "date": "2026-12-28",
+  "slot": "update",
+  "kind": "update_preview",
+  "version": "preview-20261230"
  }
 ]
