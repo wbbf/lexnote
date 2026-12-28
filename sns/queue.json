@@ -3352,18 +3352,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f26.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "서비스를 그만둘 때 사건 자료를 못 꺼내면, 그동안의 일이 갇힙니다.\n\n렉스노트는 서비스를 종료하게 되면 설치된 프로그램의 기간 제한을 풀어 드리고, 사건 자료를 일반 형식으로 꺼내는 기능과 방법을 드립니다. 소스코드도 공개합니다. 서버가 있어야 하는 업데이트와 법령 AI만 멈춥니다(이용약관 제23조의2).\n\n사건 자료는 원래 사무소 PC에 저장되니, 서버가 멈춰도 사무실 컴퓨터의 자료는 그대로입니다.\n\n· 설치본은 기간 제한 없이\n· 자료는 일반 형식으로 반출\n· 소스코드 공개\n\n도입 검토할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #개인정보보호 #데이터보안 #마스킹 #약관 #환불 #서비스종료 #사건관리프로그램 #법무사프로그램 #정보보안 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #신뢰",
   "date": "2026-12-29",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17969649531034647",
+  "media_id": "17894286231624763",
+  "permalink": "https://www.instagram.com/p/DhgolK9jFpd/",
+  "posted_at": "2026-12-28T23:01:10.373750+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_36.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-29",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17969649930034647",
+  "media_id": "18175917001481913",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4062426691426948381",
+  "posted_at": "2026-12-28T23:03:48.947652+00:00"
  },
  {
   "type": "IMAGE",
