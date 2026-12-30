@@ -3907,21 +3907,29 @@
    "news/codesign-20261230/c02.jpg",
    "news/codesign-20261230/c03.jpg"
   ],
-  "status": "pending",
+  "status": "posted",
   "caption": "렉스노트 설치 파일에 코드서명을 붙입니다.\n\n12월 30일 Microsoft의 사업자 신원 검증을 통과했고, 서명자 이름 'LexNote'로 설치 파일에 시험 서명해 Windows 서명 확인까지 마쳤습니다.\n\n서명된 설치 파일은 속성에서 서명자 'LexNote'가 보이고, 내려받는 동안 파일이 바뀌지 않았는지 Windows가 확인합니다.\n\n지금 내려받는 설치 파일은 아직 서명 전입니다. 서명된 설치 파일로 설치 시험을 마친 뒤 내보내고, 나가면 다시 알려 드리겠습니다.\n\n서명한 뒤에도 Windows SmartScreen 안내는 내려받는 분이 늘어 평판이 쌓일 때까지 한동안 보일 수 있습니다.\n\n#렉스노트 #코드서명 #법무사 #법무사사무소 #법무사사무원 #법무사프로그램 #사건관리프로그램 #업무자동화",
   "date": "2026-12-30",
   "slot": "update",
   "kind": "news",
-  "version": "codesign-20261230"
+  "version": "codesign-20261230",
+  "creation_id": "17969989299034647",
+  "media_id": "17917484250568791",
+  "permalink": "https://www.instagram.com/p/Dhkpd6jD5j7/",
+  "posted_at": "2026-12-30T12:25:50.855380+00:00"
  },
  {
   "type": "STORIES",
   "file": "news/codesign-20261230/story.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2026-12-30",
   "slot": "update",
   "kind": "news",
-  "version": "codesign-20261230"
+  "version": "codesign-20261230",
+  "creation_id": "17969989626034647",
+  "media_id": "18161112163528359",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4063556471501045313",
+  "posted_at": "2026-12-30T12:28:30.313737+00:00"
  }
 ]
