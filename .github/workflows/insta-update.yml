@@ -1,0 +1,114 @@
+# 렉스노트 새 판(배포판) 소식 인스타그램 자동 게시(2026-12-17 대표님 "업데이트 내용을 인스타에 매번 자동으로 올려줘").
+# update.lexnote.co.kr/dist 에 새 배포판이 올라오면(서명 확인) 바뀐 점 카드·스토리를 그려 큐(slot=update)에 얹고 바로 올린다.
+# 피클이 짜 둔 '인스타 자동 게시'(08:00·18:00 몫)와는 몫 이름·시각이 달라 겹치지 않고, 같은 concurrency 묶음이라 동시에 돌지 않는다.
+# 토큰은 저장소 비밀값 INSTAGRAM_ACCESS_TOKEN(인스타 자동 게시와 같은 값).
+name: 인스타 새 판 소식
+
+on:
+  schedule:
+    # 수요일 06:00 정기 배포 뒤 낮에 올라가게. 급한 배포는 그날 낮이나 다음 날 낮에. 정각을 피함
+    - cron: '37 2 * * *'    # 한국 11:37
+    - cron: '41 5 * * *'    # 한국 14:41(앞 실행이 빠졌거나 실패했을 때)
+  workflow_dispatch:
+
+concurrency:
+  group: insta-post
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 준비물
+        run: pip install -q cryptography pillow
+
+      - name: 새 판 확인
+        id: chk
+        continue-on-error: true
+        run: python3 sns/update/news_post.py check
+
+      - name: 글꼴
+        if: steps.chk.outputs.new == 'true'
+        run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null || { sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-noto-cjk >/dev/null; }
+
+      - name: 카드 그리기·큐에 얹기·올리기
+        if: steps.chk.outputs.new == 'true'
+        run: |
+          git config user.name "lexnote-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 sns/update/news_post.py prepare
+            git add sns/queue.json sns/update
+            git diff --cached --quiet && { echo "얹을 것 없음"; exit 0; }
+            git commit -q -m "인스타 새 판 소식 얹기 (자동)"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          echo "올리기 실패"; exit 1
+
+      # 아래는 새 판이 없는 날에도 돈다: 앞 실행이 얹기만 하고 게시에 실패한 몫(최근 7일)을 다시 올린다.
+      - name: 올릴 몫과 사진 확인(GitHub Pages에 뜰 때까지 기다림)
+        id: pend
+        if: ${{ !cancelled() }}
+        run: |
+          D=$(python3 sns/update/news_post.py pending-dates | tr '\n' ' ')
+          echo "dates=$D" >> "$GITHUB_OUTPUT"
+          [ -z "$D" ] && { echo "올릴 몫 없음"; exit 0; }
+          for f in $(python3 sns/update/news_post.py pending-files); do
+            for n in $(seq 1 45); do
+              code=$(curl -s --max-time 20 -o /dev/null -w '%{http_code}' "https://wbbf.github.io/lexnote/sns/$f?t=$(date +%s)" || true)
+              [ "$code" = "200" ] && break
+              [ "$n" = "45" ] && { echo "사진이 15분 안에 안 뜸: $f"; exit 1; }
+              sleep 20
+            done
+            echo "뜸: $f"
+          done
+
+      - name: 게시
+        if: ${{ !cancelled() && steps.pend.outputs.dates != '' }}
+        env:
+          DATES: ${{ steps.pend.outputs.dates }}
+        run: |
+          if [ -z "$INSTAGRAM_ACCESS_TOKEN" ]; then echo "비밀값 INSTAGRAM_ACCESS_TOKEN 이 없습니다"; exit 1; fi
+          python3 sns/post.py --check
+          git pull -q --rebase origin main || true     # 방금 얹은 기록 위에서 게시
+          rc=0
+          for d in $DATES; do python3 sns/post.py --slot update --date "$d" || rc=1; done
+          exit $rc
+
+      - name: 기록(queue.json) 올리기
+        if: always()
+        run: |
+          git diff --quiet -- sns/queue.json && { echo "바뀐 기록 없음"; exit 0; }
+          cp sns/queue.json "$RUNNER_TEMP/queue.mine.json"
+          git config user.name "lexnote-insta-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          D=$(TZ=Asia/Seoul date +%F)
+          git add sns/queue.json
+          git commit -q -m "인스타 update 게시 ${D} (자동)"
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase origin main; then
+              git push -q origin HEAD:main && exit 0
+            else
+              git rebase --abort 2>/dev/null || true
+              git fetch -q origin main && git reset -q --hard origin/main
+              python3 sns/merge_queue.py "$RUNNER_TEMP/queue.mine.json" sns/queue.json
+              git add sns/queue.json
+              git diff --cached --quiet || git commit -q -m "인스타 update 게시 ${D} (자동)"
+            fi
+            sleep $((i * 10))
+          done
+          echo "기록 올리기 실패"; exit 1
