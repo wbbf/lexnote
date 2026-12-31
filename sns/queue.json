@@ -3496,18 +3496,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f32.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "프로그램을 쓰다 보면 \"이 기능은 상위 요금제\", \"업데이트는 별도\"라는 말을 듣게 됩니다.\n\n렉스노트는 모든 요금제에 모든 기능이 들어 있고, 업데이트 요금도 따로 받지 않습니다. 법령 반영과 서식 갱신이 여기에 포함됩니다. 업데이트는 프로그램을 켤 때와 쓰는 동안 30분마다 확인하고, 종료할 때 설치합니다.\n\n· 모든 요금제에 모든 기능\n· 업데이트 추가 요금 없음\n· 30분마다 확인, 종료 시 설치\n\n요금 차이는 사무소 PC 대수뿐입니다.\n\n요금제 비교할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #법무사프로그램 #구독료 #요금제 #무료체험 #30일무료 #프로그램추천 #사건관리프로그램 #법무사사건부 #업무자동화 #사무실자동화 #법률사무소 #렉스노트 #소규모사무실 #법무사업무 #절약",
   "date": "2027-01-01",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17970350586034647",
+  "media_id": "18126564422050940",
+  "permalink": "https://www.instagram.com/p/DhoW_LUGwKo/",
+  "posted_at": "2026-12-31T23:01:28.491830+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_42.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2027-01-01",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17970351054034647",
+  "media_id": "18153914944604789",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4064601168559160968",
+  "posted_at": "2026-12-31T23:04:15.558420+00:00"
  },
  {
   "type": "IMAGE",
