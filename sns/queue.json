@@ -3544,18 +3544,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f34.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "임기 만료 안내를 보내려면 법인마다 메일 창을 열고, 이름을 복사하고, 날짜를 확인합니다. 열 곳만 넘어도 하루가 갑니다.\n\n렉스노트 임원 임기관리는 만료가 가까운 법인부터 안내 대상을 세우고, 안내 메일과 안내문을 한꺼번에 준비할 수 있게 해 둡니다.\n\n· 만료 순으로 안내 대상 정리\n· 메일은 한꺼번에\n· 안내문은 법인별로 채워 인쇄\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n안내를 보내는 일이 곧 다음 사건의 입구입니다.\n\n안내 돌릴 때 순서대로 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #법인등기 #법인임원 #임원임기 #법인등기사항증명서 #임기만료 #안내문 #거래처관리 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #기업법무 #사무실자동화",
   "date": "2027-01-02",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17970602829034647",
+  "media_id": "18097386827526660",
+  "permalink": "https://www.instagram.com/p/Dhq8IzBjUGZ/",
+  "posted_at": "2027-01-01T23:04:35.838677+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_44.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2027-01-02",
-  "slot": "morning"
+  "slot": "morning",
+  "creation_id": "17970603105034647",
+  "media_id": "18142461910734632",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4065327515115027426",
+  "posted_at": "2027-01-01T23:07:22.309574+00:00"
  },
  {
   "type": "REELS",
