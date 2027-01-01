@@ -3520,18 +3520,26 @@
  {
   "type": "IMAGE",
   "file": "b2b/f33.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "임원 임기관리는 법인이 많아야 쓸모가 있는 게 아닙니다. 세 곳만 넣어도 바로 쓰입니다.\n\n법인등기사항증명서 세 장을 놓으면 임원과 만료일이 표에 서고, 그다음부터는 새 법인이 들어올 때마다 한 장씩만 더하면 됩니다. 안내할 법인이 위에서부터 보이니 \"이번 달에 어디에 연락할지\"가 정해집니다.\n\n· 법인 세 곳부터 시작\n· 등기부 한 장이면 등록\n· 만료 순으로 안내 대상 정리\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n법인 등록 시작할 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #법인등기 #법인임원 #임원임기 #법인등기사항증명서 #임기만료 #안내문 #거래처관리 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #법무사업무 #렉스노트 #기업법무 #사무실자동화",
   "date": "2027-01-01",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17970464817034647",
+  "media_id": "18199384216393907",
+  "permalink": "https://www.instagram.com/p/DhpbpSnGoo9/",
+  "posted_at": "2027-01-01T09:01:25.538318+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_43.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2027-01-01",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17970465228034647",
+  "media_id": "17912093691655778",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4064903136375821476",
+  "posted_at": "2027-01-01T09:04:04.894726+00:00"
  },
  {
   "type": "IMAGE",
