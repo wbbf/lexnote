@@ -3568,19 +3568,27 @@
  {
   "type": "REELS",
   "file": "b2b/r11.mp4",
-  "status": "pending",
+  "status": "posted",
   "caption": "등기 서류를 만들 때마다 서식을 열고 회사 이름, 임원 이름, 주소를 다시 적습니다.\n\n렉스노트에서는 안건을 고르면 신청서·의사록·위임장이 서식 원본에 채워진 채로 나옵니다. 파일은 한글(hwpx)이라 한글에서 열어 고칠 수 있습니다.\n\n· 안건 선택 → 서류 세 종\n· 서식 원본에 값이 채워져\n· 한글에서 열어 수정·인쇄\n\n화면의 이름·주소·금액은 모두 가상 자료입니다.\n\n한글 프로그램이 설치되어 있어야 hwpx 파일을 열 수 있습니다.\n\n안건 고를 때 보시려면 저장해 두세요.\n\n#법무사 #법무사사무소 #법무사사무원 #등기서류 #등기신청서 #의사록 #위임장 #한글파일 #hwpx #법인등기 #등기업무 #사건관리 #법무사프로그램 #업무자동화 #법률사무소 #렉스노트 #법무사업무 #서식",
   "thumb_ms": 4000,
   "date": "2027-01-02",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17970682593034647",
+  "media_id": "18019359608763773",
+  "permalink": "https://www.instagram.com/reel/DhsAcoqvBU7/",
+  "posted_at": "2027-01-02T09:01:45.015517+00:00"
  },
  {
   "type": "STORIES",
   "file": "story/b2b_45.jpg",
-  "status": "pending",
+  "status": "posted",
   "caption": "",
   "date": "2027-01-02",
-  "slot": "evening"
+  "slot": "evening",
+  "creation_id": "17970683553034647",
+  "media_id": "17922346743480028",
+  "permalink": "https://www.instagram.com/stories/lex_note_/4065628073654852164",
+  "posted_at": "2027-01-02T09:04:32.763809+00:00"
  },
  {
   "type": "IMAGE",
